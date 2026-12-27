@@ -58,7 +58,7 @@ async function recevoir(m) {
   if (!Array.isArray(m.noms)) return;
   if (m.v && m.v.grille.join() !== v?.grille.join()) { const r = ++recu; await Promise.race([pretes([...m.v.grille, ...m.v.cote]), new Promise(f => setTimeout(f, 6000))]); if (r !== recu || !p) return; } else recu++; const avant = v; noms = m.noms.map(sain); lies = m.lies || []; p.n = m.n; p.mode = m.mode; v = m.v; if (!v) { ecran('attente'); return attente(); }
   if (hote()) garder('vues', p.jeu.vues.slice(-TOTAL)); else sauver();
-  const memes = avant && avant.grille.join() === v.grille.join(); if (!memes) { Fond.peindre(v.grille.reduce((s, c, i) => s + c * (i + 1), 0)); choisis = []; ouverte = null; for (const d of document.querySelectorAll('dialog[open]')) d.close(); }
+  const memes = avant && avant.grille.join() === v.grille.join(); if (!memes) { choisis = []; ouverte = null; for (const d of document.querySelectorAll('dialog[open]')) d.close(); }
   if (document.body.dataset.ecran !== 'table') ecran('table');
   if (v.phase !== 'pointe') choisis = []; dessiner();
   const d = v.pris.at(-1), neuve = memes && v.pris.length > avant.pris.length; if (neuve && d.j !== v.moi) montrer(d); else if (neuve) bruit(500);
@@ -162,7 +162,7 @@ $('#table').addEventListener('click', e => {
 $('#nom').value = lire('nom', ''); $('#nom').addEventListener('input', e => garder('nom', sain(e.target.value)));
 $('#joindre').addEventListener('submit', e => { e.preventDefault(); const c = $('#saisie').value.toUpperCase().replace(/[^A-Z0-9]/g, ''); $('#saisie').blur(); c.length === 4 ? rejoindre(c) : note('Le code compte 4 lettres ou chiffres.'); });
 function invitation() { const c = location.hash.slice(1).toUpperCase(); if (!/^[A-Z0-9]{4}$/.test(c)) return; history.replaceState(null, '', location.pathname + location.search); if (p) quitter(); $('#saisie').value = c; note('On t’invite ! Écris ton prénom, puis touche « Rejoindre ».'); }
-addEventListener('hashchange', invitation); Fond.peindre(Math.floor(Math.random() * 1e4)); ecran('accueil'); invitation();
+addEventListener('hashchange', invitation); ecran('accueil'); invitation();
 // Toutes les images sont chargées dès l’accueil et gardées en mémoire : aucune carte ne s’affiche vide.
 const reserve = IMAGES.map((_, i) => { const e = new Image(); e.src = `images/${i}.webp`; return e; }), pretes = l => Promise.all(l.map(c => reserve[c].decode().catch(() => {})));
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});

@@ -1,2 +1,2 @@
-{"name":"Sans un mot","short_name":"Sans un mot","description":"Faites deviner votre image secrète sans parler.","lang":"fr","id":"./","start_url":"./","scope":"./","display":"standalone","background_color":"#cbb8fb","theme_color":"#cbb8fb","categories":["games"],
+{"name":"Sans un mot","short_name":"Sans un mot","description":"Faites deviner votre image secrète sans parler.","lang":"fr","id":"./","start_url":"./","scope":"./","display":"standalone","background_color":"#23212e","theme_color":"#23212e","categories":["games"],
 "icons":[{"src":"icons/icone-192.png","sizes":"192x192","type":"image/png"},{"src":"icons/icone-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"icons/icone-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
