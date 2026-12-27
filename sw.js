@@ -1,7 +1,7 @@
 /* Pages et code : le réseau d'abord, la copie locale sinon. Images et polices : la copie locale d'abord.
    Augmenter CACHE quand une image ou une police existante change. */
-const CACHE = 'sans-un-mot-1', FIXES = /\.(webp|woff2|png)$/;
-const FILES = ['./', 'style.css', 'manifest.webmanifest', 'js/images.js', 'js/moteur.js', 'js/liaison.js', 'js/app.js', 'js/peerjs.min.js', 'fonts/titre.woff2', 'fonts/texte-500.woff2', 'fonts/texte-700.woff2', 'icons/icone-192.png'];
+const CACHE = 'sans-un-mot-2', FIXES = /\.(webp|woff2|png)$/;
+const FILES = ['./', 'style.css', 'manifest.webmanifest', 'js/images.js', 'js/moteur.js', 'js/liaison.js', 'js/fond.js', 'js/app.js', 'js/peerjs.min.js', 'fonts/bagel.woff2', 'fonts/gabarito.woff2', 'icons/icone-192.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('sans-un-mot-') && n !== CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
