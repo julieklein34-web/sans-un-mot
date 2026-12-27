@@ -7,4 +7,4 @@ Jeu coopératif d'association d'idées à 2 ou 3 joueurs, chacun sur son télép
 - `js/app.js`, `style.css` : écrans
 - `js/images.js`, `images/` : les séries de cartes (`images/aquarelles/` : aquarelles ; `images/` : croquis simples). Le créateur de la partie choisit la série sur l'accueil.
 
-Aquarelles : images créées avec ChatGPT, planches d'origine dans `planches/`, découpées par `outils/serie.py`. Croquis : [OpenMoji](https://openmoji.org), recolorés et retouchés, sous licence CC BY-SA 4.0. Polices : Rammetto One et Gabarito (OFL, dans `fonts/`).
+Aquarelles : images créées avec ChatGPT et Gemini, planches d'origine dans `planches/`, découpées par `outils/serie.py`. Croquis : [OpenMoji](https://openmoji.org), recolorés et retouchés, sous licence CC BY-SA 4.0. Polices : Rammetto One et Gabarito (OFL, dans `fonts/`).
