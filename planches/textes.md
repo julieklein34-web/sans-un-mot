@@ -1,0 +1,20 @@
+# Textes des planches
+
+Début commun : « Même style exactement que la première planche (aquarelle et trait d'encre brun fin, livre ancien), nouvelle planche de 9 illustrations séparées en grille de 3 × 3, fond blanc uni, sans texte ni cadre, objets entiers bien espacés qui ne se touchent pas. Objets : »
+
+2. un violon avec son archet ; un chat noir assis ; une clé ancienne ; un parapluie rouge ouvert ; un champignon rouge à pois blancs ; un globe terrestre sur pied ; un haut-de-forme ; une bougie allumée dans son bougeoir ; une hache plantée dans une bûche
+3. un gramophone ; un renard assis ; une paire de lunettes posée sur un livre ; un phare sur un rocher ; un sablier ; une pomme croquée ; un crâne ; une montgolfière ; un encrier avec une plume
+4. un manège de chevaux de bois ; un corbeau ; un miroir à main ; une locomotive à vapeur ; un piège à souris avec du fromage ; une couronne ; un cactus en pot ; une botte en cuir ; un masque de théâtre
+5. un vieux moulin à vent ; un serpent enroulé ; une valise avec des étiquettes ; un gâteau d'anniversaire avec des bougies ; une ancre avec une corde ; une machine à écrire ; un papillon ; une loupe ; un tonneau
+6. un château fort ; une tortue ; un cadenas avec sa clé ; un cerf ; une bouteille à la mer avec un message ; une paire de ciseaux ; un piano à queue ; une poire ; un épouvantail
+7. un volcan en éruption ; une araignée sur sa toile ; une chaise à bascule ; un bouquet de tulipes ; une épée plantée dans un rocher ; un appareil photo ancien ; un poisson dans un bocal ; un éventail ; un pain et un couteau sur une planche
+8. une cabane dans un arbre ; un éléphant ; une boîte à musique avec une danseuse ; une citrouille sculptée ; un télescope ; des patins à glace ; une fontaine ; une balance ancienne ; un escargot
+9. un igloo ; un cheval au galop ; un réveil ancien ; un cerf-volant ; une marmite fumante ; un lustre à bougies ; un hérisson ; un tambour ; une échelle contre un mur de briques
+10. un vieux puits ; un pingouin ; une bague avec un diamant ; une tente avec un feu de camp ; un dé et des cartes à jouer ; une statue antique ; une grappe de cerises ; un vélo ancien ; une chauve-souris
+11. un temple grec ; un singe avec une banane ; une boule de cristal ; un arrosoir avec des fleurs ; un arc et ses flèches ; un fauteuil en velours ; un nid avec des œufs ; un casque de chevalier ; une bouteille de poison
+12. un pont de pierre ; une baleine ; une horloge à coucou ; un ours en peluche ; une pelote de laine avec des aiguilles ; un chapeau de paille ; une carotte ; une guitare ; une tombe avec une fleur
+13. une île avec un palmier ; un lion ; une porte ancienne entrouverte ; une bobine de fil avec une aiguille ; un arbre mort ; un cadeau avec un ruban ; un crabe ; un chaudron de sorcière ; un journal plié
+14. une grande roue ; un écureuil avec une noisette ; un vieux téléphone ; un sac de pièces d'or ; une abeille sur une fleur ; une armoire ouverte ; un bonhomme de neige ; une paire de gants ; une pipe
+15. un chapiteau de cirque ; un paon ; une baignoire ancienne ; un parchemin déroulé ; un tournesol ; un microscope ; un cygne ; un canon ; une glace en cornet
+16. une montagne enneigée ; un chien assis avec un os ; un miroir ornementé ; une plume d'oiseau ; un fer à cheval ; une fiole de laboratoire ; une grenouille sur un nénuphar ; un landau ancien ; un verre de vin avec une bouteille
+17. un croissant de lune dans les nuages ; un loup ; une robe de bal ; un escarpin ; une cage à oiseaux ouverte ; une roue dentée ; une pieuvre ; une cloche ; un lampadaire ancien
