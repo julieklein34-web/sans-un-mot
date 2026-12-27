@@ -15,11 +15,12 @@
 </head>
 <body data-ecran="accueil">
 <main id="accueil">
-  <header><div class="eventail" aria-hidden="true"><img src="images/108.webp" alt=""><img src="images/0.webp" alt=""><img src="images/50.webp" alt=""></div><h1>Sans un mot</h1><p>Faites deviner votre image secrète, sans parler.</p></header>
+  <header><div class="eventail" aria-hidden="true"><img src="images/details/0.webp" alt=""><img src="images/details/28.webp" alt=""><img src="images/details/45.webp" alt=""></div><h1>Sans un mot</h1><p>Faites deviner votre image secrète, sans parler.</p></header>
   <section>
     <p id="note" role="status"></p>
     <button class="fort" id="reprendre" data-do="reprendre" hidden>Reprendre la partie</button>
     <label for="nom">Ton prénom</label><input id="nom" maxlength="12" autocomplete="given-name">
+    <fieldset><legend>Cartes de la partie que tu crées</legend><div id="series"></div></fieldset>
     <button class="fort" data-do="creer">Créer une partie</button>
     <form id="joindre"><label for="saisie">Tu as reçu un code ?</label><input id="saisie" maxlength="4" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="ABCD"><button>Rejoindre</button></form>
     <button data-do="regles">Lire les règles</button>

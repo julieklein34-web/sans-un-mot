@@ -1,5 +1,5 @@
 {
-const $ = s => document.querySelector(s), TOTAL = IMAGES.length;
+const $ = s => document.querySelector(s);
 const lire = (k, d) => { try { return JSON.parse(localStorage.getItem('sans-un-mot-' + k)) ?? d; } catch { return d; } };
 const garder = (k, v) => { try { v === null ? localStorage.removeItem('sans-un-mot-' + k) : localStorage.setItem('sans-un-mot-' + k, JSON.stringify(v)); } catch {} };
 const jeton = lire('jeton') || Liaison.hasard(16); garder('jeton', jeton);
@@ -13,28 +13,30 @@ const MODES = {
 
 /* Créateur : p = { role: 'hote', code, n, mode, sieges: [{ jeton, nom }], jeu } ; il est toujours le joueur 0.
    Invité : p = { role: 'invite', code } ; il ne sait que ce que le créateur lui envoie (v, noms). */
+let serie = 'details'; // série de cartes affichée : celle du créateur de la partie
 let p = null, v = null, noms = [], lies = [], etat = '', choisis = [], ouverte = null, finVue = '', annonce = 0;
 const hote = () => p?.role === 'hote', sauver = () => { if (p) garder('partie', p); };
-const ecran = e => { document.body.dataset.ecran = e; if (e === 'accueil') { const r = lire('partie'); $('#reprendre').hidden = !r; } };
+const ecran = e => { document.body.dataset.ecran = e; if (e === 'accueil') { if (typeof p === 'object' && !p && $('#series').children.length) eventail(); const r = lire('partie'); $('#reprendre').hidden = !r; } };
 const nom = j => j === v?.moi ? 'Toi' : noms[j] || 'Joueur ' + (j + 1);
 const liste = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' et ' + l.at(-1);
-const pl = (n, m) => n + ' ' + m + (n > 1 ? 's' : ''), img = c => `<img src="images/${c}.webp" alt="${IMAGES[c]}" draggable="false">`;
+const pl = (n, m) => n + ' ' + m + (n > 1 ? 's' : ''), img = c => `<img src="${SERIES[serie].dossier}${c}.webp" alt="${SERIES[serie].noms[c]}" draggable="false">`;
 
 /* ——— côté créateur : la partie avance ici ——— */
+const connue = s => Object.hasOwn(SERIES, s) ? s : 'croquis', total = () => SERIES[connue(p.serie)].noms.length, dejaVues = () => lire('vues-' + connue(p.serie), []);
 function diffuser() {
   if (!hote()) return; sauver(); const ns = p.sieges.map(s => s.nom), li = p.sieges.map((s, i) => !i || Liaison.relie(s.jeton));
-  const paquet = i => ({ m: 'vue', n: p.n, mode: p.mode, noms: ns, lies: li, v: p.jeu && Moteur.vue(p.jeu, i) });
+  const paquet = i => ({ m: 'vue', n: p.n, mode: p.mode, serie: connue(p.serie), noms: ns, lies: li, v: p.jeu && Moteur.vue(p.jeu, i) });
   p.sieges.forEach((s, i) => { if (i) Liaison.envoyer(s.jeton, paquet(i)); }); recevoir(paquet(0));
 }
 function agir(j, m) {
   const s = p.jeu; if (!s) return; let t = null;
   if (m.a === 'prend') t = m.t === s.pris.length && Moteur.prendre(s, j, m.c); else if (m.a === 'leve') t = Moteur.lever(s, j); else if (m.a === 'repond') t = Moteur.repondre(s, j, m.oui === true);
-  else if (m.a === 'pointe') t = Moteur.pointer(s, j, m.l); else if (m.a === 'encore' && s.phase === 'fin') t = Moteur.suite(s, TOTAL);
+  else if (m.a === 'pointe') t = Moteur.pointer(s, j, m.l); else if (m.a === 'encore' && s.phase === 'fin') t = Moteur.suite(s, total());
   if (t) p.jeu = t; diffuser();
 }
 Liaison.accepter = t => {
   if (!hote()) return false; if (p.sieges.some(s => s.jeton === t)) return true; if (p.sieges.length >= p.n) return false;
-  p.sieges.push({ jeton: t, nom: '' }); if (p.sieges.length === p.n) p.jeu = Moteur.nouvelle({ n: p.n, mode: p.mode, total: TOTAL, vues: lire('vues', []) }); return true;
+  p.sieges.push({ jeton: t, nom: '' }); if (p.sieges.length === p.n) p.jeu = Moteur.nouvelle({ n: p.n, mode: p.mode, total: total(), vues: dejaVues() }); return true;
 };
 const jouer = m => { if (hote()) agir(0, m); else Liaison.envoyer('hote', { m: 'action', ...m }); };
 
@@ -55,9 +57,9 @@ Liaison.surEtat = e => {
 /* ——— affichage ——— */
 let recu = 0;
 async function recevoir(m) {
-  if (!Array.isArray(m.noms)) return;
+  if (!Array.isArray(m.noms)) return; montrerSerie(connue(m.serie));
   if (m.v && m.v.grille.join() !== v?.grille.join()) { const r = ++recu; await Promise.race([pretes([...m.v.grille, ...m.v.cote]), new Promise(f => setTimeout(f, 6000))]); if (r !== recu || !p) return; } else recu++; const avant = v; noms = m.noms.map(sain); lies = m.lies || []; p.n = m.n; p.mode = m.mode; v = m.v; if (!v) { ecran('attente'); return attente(); }
-  if (hote()) garder('vues', p.jeu.vues.slice(-TOTAL)); else sauver();
+  if (hote()) garder('vues-' + serie, p.jeu.vues.slice(-total())); else sauver();
   const memes = avant && avant.grille.join() === v.grille.join(); if (!memes) { choisis = []; ouverte = null; for (const d of document.querySelectorAll('dialog[open]')) d.close(); }
   if (document.body.dataset.ecran !== 'table') ecran('table');
   if (v.phase !== 'pointe') choisis = []; dessiner();
@@ -123,8 +125,10 @@ function attente() {
     : h ? (la.length ? liste(la) + (la.length > 1 ? ' sont là. ' : ' est là. Encore un joueur ! ') : '') + 'Envoie le lien ou dicte ce code, puis reviens ici : la partie démarre dès que tout le monde est là.'
     : etat === 'relie' ? 'C’est bon, tu es dans la partie. On attend le dernier joueur…' : etat === 'absent' ? 'Personne pour l’instant. Vérifie le code, et demande à ton ami de garder le jeu ouvert à l’écran.' : 'Liaison avec ton ami…';
 }
-function creer(n, mode) { p = { role: 'hote', n, mode, sieges: [{ jeton, nom: sain(lire('nom', '')) }], jeu: null }; v = null; noms = []; etat = 'attente'; p.code = Liaison.creer(jeton); sauver(); ecran('attente'); attente(); }
+function creer(n, mode) { p = { role: 'hote', n, mode, serie: maSerie(), sieges: [{ jeton, nom: sain(lire('nom', '')) }], jeu: null }; v = null; noms = []; etat = 'attente'; p.code = Liaison.creer(jeton); sauver(); ecran('attente'); attente(); }
 function rejoindre(c) { const r = lire('partie'); if (r?.code === c) return reprendre(); p = { role: 'invite', code: c }; v = null; noms = []; etat = 'liaison'; ecran('attente'); attente(); Liaison.reprendre({ role: 'invite', code: c, jeton }); }
+const maSerie = () => connue(lire('serie', 'details'));
+function montrerSerie(s) { serie = s; document.body.dataset.serie = s; }
 function reprendre() { p = lire('partie'); if (!p) return; v = null; noms = []; finVue = ''; etat = 'liaison'; if (hote()) p.sieges[0].nom = sain(lire('nom', '')); ecran('attente'); attente(); Liaison.reprendre({ role: p.role, code: p.code, jeton }); }
 function quitter() { Liaison.arreter(); p = v = null; annonce++; $('#annonce').hidden = true; for (const d of document.querySelectorAll('dialog[open]')) d.close(); note(''); ecran('accueil'); }
 
@@ -136,7 +140,7 @@ $('#modes').innerHTML = Object.entries(MODES).map(([k, [t, d]], i) => `<label cl
 $('#reglages').addEventListener('change', filtrer);
 $('#reglages form').addEventListener('submit', e => {
   e.preventDefault(); const mode = $('[name=mode]:checked').value; $('#reglages').close();
-  if (nouveauMode) { p.mode = mode; p.jeu = Moteur.nouvelle({ n: p.n, mode, total: TOTAL, vues: p.jeu.vues }); diffuser(); } else creer(nbJoueurs(), mode);
+  if (nouveauMode) { p.mode = mode; p.jeu = Moteur.nouvelle({ n: p.n, mode, total: total(), vues: p.jeu.vues }); diffuser(); } else creer(nbJoueurs(), mode);
 });
 
 const FAIRE = {
@@ -163,7 +167,12 @@ $('#nom').value = lire('nom', ''); $('#nom').addEventListener('input', e => gard
 $('#joindre').addEventListener('submit', e => { e.preventDefault(); const c = $('#saisie').value.toUpperCase().replace(/[^A-Z0-9]/g, ''); $('#saisie').blur(); c.length === 4 ? rejoindre(c) : note('Le code compte 4 lettres ou chiffres.'); });
 function invitation() { const c = location.hash.slice(1).toUpperCase(); if (!/^[A-Z0-9]{4}$/.test(c)) return; history.replaceState(null, '', location.pathname + location.search); if (p) quitter(); $('#saisie').value = c; note('On t’invite ! Écris ton prénom, puis touche « Rejoindre ».'); }
 addEventListener('hashchange', invitation); ecran('accueil'); invitation();
-// Toutes les images sont chargées dès l’accueil et gardées en mémoire : aucune carte ne s’affiche vide.
-const reserve = IMAGES.map((_, i) => { const e = new Image(); e.src = `images/${i}.webp`; return e; }), pretes = l => Promise.all(l.map(c => reserve[c].decode().catch(() => {})));
+// Les images d'une série sont chargées dès l'accueil et gardées en mémoire : aucune carte ne s'affiche vide.
+const reserve = {}, charger = s => reserve[s] ??= SERIES[s].noms.map((_, i) => { const e = new Image(); e.src = `${SERIES[s].dossier}${i}.webp`; return e; });
+const pretes = l => { const r = charger(serie); return Promise.all(l.map(c => r[c]?.decode().catch(() => {}))); };
+$('#series').innerHTML = Object.entries(SERIES).map(([k, s]) => `<label data-s="${k}"><input type="radio" name="serie" value="${k}"${k === maSerie() ? ' checked' : ''}><span>${(k === 'details' ? [0, 28, 45] : [168, 0, 50]).map(c => `<img src="${s.dossier}${c}.webp" alt="">`).join('')}</span><b>${s.nom}</b></label>`).join('');
+$('#series').addEventListener('change', e => { garder('serie', e.target.value); charger(maSerie()); eventail(); });
+function eventail() { const s = maSerie(); montrerSerie(s); document.querySelectorAll('.eventail img').forEach((e, i) => { e.src = SERIES[s].dossier + (s === 'details' ? [0, 28, 45] : [108, 0, 50])[i] + '.webp'; }); }
+eventail(); charger(maSerie());
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 }

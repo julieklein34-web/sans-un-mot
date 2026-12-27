@@ -52,3 +52,8 @@ dialog ol{margin:0;padding-left:22px;display:grid;gap:8px}
 form{display:grid;gap:12px}fieldset{border:0;padding:0;margin:0}legend{font-weight:700;padding:0 0 6px}#nb{display:grid;grid-template-columns:1fr 1fr;gap:8px}#modes{display:grid;gap:8px}
 .option{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;font-weight:500;font-size:16px;line-height:1.25;background:var(--champ);border-radius:10px;padding:10px 12px;cursor:pointer}.option b{display:block;font-size:18px}.option input{width:20px;min-height:20px;height:20px;margin:0;accent-color:var(--encre)}.option:has(:checked){background:var(--peche)}.option:has(:disabled){opacity:.5}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* choix de la série de cartes */
+[data-serie=details] :is(.carte,.dossier button){padding:3px}[data-serie=details] .carte.mienne,[data-serie=details] .carte.autre{padding-bottom:21px}[data-serie=details] .indices span{padding:1px}
+#series{display:grid;grid-template-columns:1fr 1fr;gap:8px}#series label{margin:0;position:relative;display:grid;gap:6px;padding:8px;border-radius:10px;background:var(--champ);cursor:pointer;text-align:center;font-size:15px}#series label:has(:checked){background:var(--peche);box-shadow:inset 0 0 0 2px var(--encre)}#series label:has(:focus-visible){outline:3px solid var(--encre);outline-offset:2px}
+#series input{position:absolute;opacity:0;inset:0;min-height:0;height:100%}#series span{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}#series img{aspect-ratio:1;border-radius:5px;background:#fff}#series img{object-fit:contain;padding:3px;filter:saturate(1.7) contrast(1.05)}
