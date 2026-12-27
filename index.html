@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Sans un mot</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Faites deviner votre image secrète sans parler. Jeu coopératif à 2 ou 3, chacun sur son téléphone.">
+<meta name="theme-color" content="#5a1a22">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sans un mot">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icone-192.png">
+<link rel="apple-touch-icon" href="icons/icone-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-ecran="accueil">
+<main id="accueil">
+  <header><div class="eventail" aria-hidden="true"><img src="images/108.webp" alt=""><img src="images/0.webp" alt=""><img src="images/50.webp" alt=""></div><h1>Sans un mot</h1><p>Faites deviner votre image secrète, sans parler.</p></header>
+  <section>
+    <p id="note" role="status"></p>
+    <button class="fort" id="reprendre" data-do="reprendre" hidden>Reprendre la partie</button>
+    <label for="nom">Ton prénom</label><input id="nom" maxlength="12" autocomplete="given-name">
+    <button class="fort" data-do="creer">Créer une partie</button>
+    <form id="joindre"><label for="saisie">Tu as reçu un code ?</label><input id="saisie" maxlength="4" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="ABCD"><button>Rejoindre</button></form>
+    <button data-do="regles">Lire les règles</button>
+    <p class="petit">Les téléphones se trouvent grâce à PeerJS, un service gratuit qui voit leur adresse internet. D’après les règles du jeu de société Focus (OldChap Games), sans lien avec l’éditeur. Dessins : OpenMoji, retouchés (CC BY-SA 4.0).</p>
+  </section>
+</main>
+<main id="attente"><h2></h2><strong id="code"></strong><p id="attente-etat" role="status"></p><button class="fort" id="partager" data-do="partager">Envoyer le lien</button><button data-do="quitter">Retour</button></main>
+<main id="table">
+  <header><div><p id="message" role="status"></p><p id="manche"></p></div><button data-do="menu">Menu</button></header>
+  <div id="cote" role="group" aria-label="Rangée du haut"></div>
+  <div id="grille" role="group" aria-label="Grille"></div>
+  <div id="dossiers"></div>
+  <footer><p id="lien" role="status" hidden></p><button id="lever" data-do="lever">J’ai trouvé : lever la main</button><button class="fort" id="designer" data-do="designer">Valider mon choix</button><button class="fort" id="bilan" data-do="bilan">Voir le bilan</button></footer>
+</main>
+<div id="annonce" hidden></div>
+<dialog id="image"><span class="grande"></span><p></p><button class="fort" id="prendre" data-do="prendre">Donner cet indice</button><button data-do="fermer">Fermer</button></dialog>
+<dialog id="vote"><h2></h2><p>Si tu acceptes, vous désignez chacun l’image secrète de l’autre, et la manche s’arrête. Es-tu prêt ?</p><button class="fort" data-do="oui">Oui, on désigne</button><button data-do="non">Non, on continue</button></dialog>
+<dialog id="fin"><h2></h2><p></p><button class="fort" id="encore" data-do="encore"></button><div id="debrief"></div><button id="mode-fin" data-do="mode">Changer de mode</button><button data-do="fermer">Voir la table</button><button data-do="quitter">Accueil</button></dialog>
+<dialog id="reglages"><form><h2></h2>
+  <fieldset id="nb"><legend>Combien de joueurs ?</legend><label class="option"><input type="radio" name="n" value="2" checked><span><b>2 joueurs</b></span></label><label class="option"><input type="radio" name="n" value="3"><span><b>3 joueurs</b></span></label></fieldset>
+  <fieldset><legend>Quel mode ?</legend><div id="modes"></div></fieldset>
+  <button class="fort" id="valider"></button><button type="button" data-do="fermer">Annuler</button></form></dialog>
+<dialog id="menu"><h2>Menu</h2><button class="fort" data-do="fermer">Continuer</button><button data-do="regles">Règles</button><button id="son" data-do="son"></button><button data-do="quitter">Accueil (la partie est gardée)</button></dialog>
+<dialog id="regles"><h2>Règles</h2>
+  <p>Chacun a une image secrète, choisie parmi les 16 de la grille. Le but : <b>retirer ensemble toutes les autres images</b>, sans se parler.</p>
+  <ol>
+    <li><b>Prends une image qui fait penser à la tienne.</b> C’est ton indice : elle rejoint ton dossier, dans l’ordre.</li>
+    <li><b>Évite l’image secrète de l’autre.</b> Si tu la prends, la partie est perdue. Sers-toi de ses indices.</li>
+    <li><b>Au premier tour,</b> celui qui est prêt commence, sans prévenir, avec une image de la rangée du haut. Ces images ne sont jamais secrètes : elles sont toujours sans risque.</li>
+    <li><b>Vous gagnez</b> quand il ne reste que vos images secrètes dans la grille.</li>
+  </ol>
+  <h3>Mode Sherlock</h3>
+  <p>Dès que tu penses avoir trouvé, lève la main. Si l’autre accepte, vous désignez vos images en même temps. Tout juste : un point par image encore sur la table. Une seule erreur : la moitié. S’il refuse, c’est à lui de lever la main plus tard, et cette fois ça ne se refuse pas. La partie dure 3 manches.</p>
+  <h3>Mode Mycroft</h3>
+  <p>Deux images secrètes chacun. Un indice peut parler de l’une, de l’autre ou des deux.</p>
+  <h3>À trois joueurs</h3>
+  <p>La rangée du haut compte 5 images. Les deux premiers joueurs y prennent leur premier indice. En mode Sherlock, il faut que tout le monde accepte, et on désigne l’image de chacun des deux autres.</p>
+  <button class="fort" data-do="fermer">Compris</button></dialog>
+<script src="js/images.js"></script><script src="js/moteur.js"></script><script src="js/liaison.js"></script><script src="js/app.js"></script>
+</body>
+</html>
