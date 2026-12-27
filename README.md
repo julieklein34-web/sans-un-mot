@@ -5,6 +5,6 @@ Jeu coopératif d'association d'idées à 2 ou 3 joueurs, chacun sur son télép
 - `js/moteur.js` : les règles, sans affichage
 - `js/liaison.js` : relie les téléphones (WebRTC), avec [PeerJS](https://peerjs.com) (MIT)
 - `js/app.js`, `style.css` : écrans
-- `js/images.js`, `images/` : les séries de cartes (`images/details/` : dessins détaillés ; `images/` : objets simples). Le créateur de la partie choisit la série sur l'accueil.
+- `js/images.js`, `images/` : les séries de cartes (`images/objets/` : objets illustrés ; `images/` : croquis simples). Le créateur de la partie choisit la série sur l'accueil.
 
-Dessins : [OpenMoji](https://openmoji.org), recolorés et retouchés, sous licence CC BY-SA 4.0. Polices : Rammetto One et Gabarito (OFL, dans `fonts/`).
+Objets illustrés : dessinés à partir de modèles 3D de [Poly Haven](https://polyhaven.com) (CC0). Croquis : [OpenMoji](https://openmoji.org), recolorés et retouchés, sous licence CC BY-SA 4.0. Polices : Rammetto One et Gabarito (OFL, dans `fonts/`).
