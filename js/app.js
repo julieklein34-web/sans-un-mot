@@ -13,7 +13,7 @@ const MODES = {
 
 /* Créateur : p = { role: 'hote', code, n, mode, sieges: [{ jeton, nom }], jeu } ; il est toujours le joueur 0.
    Invité : p = { role: 'invite', code } ; il ne sait que ce que le créateur lui envoie (v, noms). */
-let serie = 'objets'; // série de cartes affichée : celle du créateur de la partie
+let serie = 'aquarelles'; // série de cartes affichée : celle du créateur de la partie
 let p = null, v = null, noms = [], lies = [], etat = '', choisis = [], ouverte = null, finVue = '', annonce = 0;
 const hote = () => p?.role === 'hote', sauver = () => { if (p) garder('partie', p); };
 const ecran = e => { document.body.dataset.ecran = e; if (e === 'accueil') { if (typeof p === 'object' && !p && $('#series').children.length) eventail(); const r = lire('partie'); $('#reprendre').hidden = !r; } };
@@ -22,7 +22,7 @@ const liste = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' et 
 const pl = (n, m) => n + ' ' + m + (n > 1 ? 's' : ''), img = c => `<img src="${SERIES[serie].dossier}${c}.webp" alt="${SERIES[serie].noms[c]}" draggable="false">`;
 
 /* ——— côté créateur : la partie avance ici ——— */
-const connue = s => Object.hasOwn(SERIES, s) ? s : 'objets', total = () => SERIES[connue(p.serie)].noms.length, dejaVues = () => lire('vues-' + connue(p.serie), []);
+const connue = s => Object.hasOwn(SERIES, s) ? s : 'aquarelles', total = () => SERIES[connue(p.serie)].noms.length, dejaVues = () => lire('vues-' + connue(p.serie), []);
 function diffuser() {
   if (!hote()) return; sauver(); const ns = p.sieges.map(s => s.nom), li = p.sieges.map((s, i) => !i || Liaison.relie(s.jeton));
   const paquet = i => ({ m: 'vue', n: p.n, mode: p.mode, serie: connue(p.serie), noms: ns, lies: li, v: p.jeu && Moteur.vue(p.jeu, i) });
@@ -127,7 +127,7 @@ function attente() {
 }
 function creer(n, mode) { p = { role: 'hote', n, mode, serie: maSerie(), sieges: [{ jeton, nom: sain(lire('nom', '')) }], jeu: null }; v = null; noms = []; etat = 'attente'; p.code = Liaison.creer(jeton); sauver(); ecran('attente'); attente(); }
 function rejoindre(c) { const r = lire('partie'); if (r?.code === c) return reprendre(); p = { role: 'invite', code: c }; v = null; noms = []; etat = 'liaison'; ecran('attente'); attente(); Liaison.reprendre({ role: 'invite', code: c, jeton }); }
-const maSerie = () => connue(lire('serie', 'objets'));
+const maSerie = () => connue(lire('serie', 'aquarelles'));
 function montrerSerie(s) { serie = s; document.body.dataset.serie = s; }
 function reprendre() { p = lire('partie'); if (!p) return; v = null; noms = []; finVue = ''; etat = 'liaison'; if (hote()) p.sieges[0].nom = sain(lire('nom', '')); ecran('attente'); attente(); Liaison.reprendre({ role: p.role, code: p.code, jeton }); }
 function quitter() { Liaison.arreter(); p = v = null; annonce++; $('#annonce').hidden = true; for (const d of document.querySelectorAll('dialog[open]')) d.close(); note(''); ecran('accueil'); }
@@ -170,9 +170,9 @@ addEventListener('hashchange', invitation); ecran('accueil'); invitation();
 // Les images d'une série sont chargées dès l'accueil et gardées en mémoire : aucune carte ne s'affiche vide.
 const reserve = {}, charger = s => reserve[s] ??= SERIES[s].noms.map((_, i) => { const e = new Image(); e.src = `${SERIES[s].dossier}${i}.webp`; return e; });
 const pretes = l => { const r = charger(serie); return Promise.all(l.map(c => r[c]?.decode().catch(() => {}))); };
-$('#series').innerHTML = Object.entries(SERIES).map(([k, s]) => `<label data-s="${k}"><input type="radio" name="serie" value="${k}"${k === maSerie() ? ' checked' : ''}><span>${(k === 'objets' ? [139, 36, 105] : [168, 0, 50]).map(c => `<img src="${s.dossier}${c}.webp" alt="">`).join('')}</span><b>${s.nom}</b></label>`).join('');
+$('#series').innerHTML = Object.entries(SERIES).map(([k, s]) => `<label data-s="${k}"><input type="radio" name="serie" value="${k}"${k === maSerie() ? ' checked' : ''}><span>${(k === 'aquarelles' ? [2, 3, 10] : [168, 0, 50]).map(c => `<img src="${s.dossier}${c}.webp" alt="">`).join('')}</span><b>${s.nom}</b></label>`).join('');
 $('#series').addEventListener('change', e => { garder('serie', e.target.value); charger(maSerie()); eventail(); });
-function eventail() { const s = maSerie(); montrerSerie(s); document.querySelectorAll('.eventail img').forEach((e, i) => { e.src = SERIES[s].dossier + (s === 'objets' ? [139, 36, 105] : [108, 0, 50])[i] + '.webp'; }); }
+function eventail() { const s = maSerie(); montrerSerie(s); document.querySelectorAll('.eventail img').forEach((e, i) => { e.src = SERIES[s].dossier + (s === 'aquarelles' ? [2, 3, 10] : [108, 0, 50])[i] + '.webp'; }); }
 eventail(); charger(maSerie());
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 }
