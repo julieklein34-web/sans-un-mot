@@ -50,6 +50,14 @@ Début : « Même style exactement que l'image jointe (aquarelle et trait d'encr
 - beauté et bébé : un rouge à lèvres rouge ouvert ; une palette de maquillage colorée avec un pinceau ; une perruque rose sur son support ; un peigne et une brosse à cheveux verts ; un appareil dentaire dans sa boîte bleue ; une casquette jaune ; un biberon de lait ; une tétine bleu ciel ; un pansement avec des petits cœurs
 - travail et quotidien : une grue jaune avec une boule de démolition ; un marteau à manche rouge avec des clous ; un mètre ruban jaune déroulé ; une calculatrice ; un calendrier mural sans aucun texte avec une date entourée en rouge ; une clé USB verte ; une télécommande ; un avion en papier bleu ; une seringue avec un petit flacon
 
+Cinq planches d'objets actuels, proposées pour ChatGPT (joindre la planche 18, smartphone fissuré, à chaque fois) :
+
+- écrans et son : des écouteurs sans fil blancs dans leur boîtier ouvert ; un casque de réalité virtuelle ; une console de jeu portable rouge et bleue ; une enceinte portable orange ; un anneau lumineux sur trépied avec un téléphone ; une borne d'arcade violette ; une guitare électrique rouge ; une tablette graphique avec son stylet ; un fauteuil de bureau vert
+- maison d'aujourd'hui : une machine à café avec une tasse ; un robot pâtissier rose ; un mixeur rempli de smoothie ; une friteuse à air noire et cuivre ; une lampe à lave ; un monstera en pot jaune ; une gourde bleue ; un diffuseur de parfum qui fume ; un arbre à chat
+- en ville : un tramway vert ; un food truck jaune ; un distributeur de boissons ; un escalator ; un gratte-ciel en verre ; un distributeur de billets ; un vélo cargo ; un cône de chantier avec une barrière ; un hélicoptère rouge
+- à manger : un bol de ramen ; des tacos ; un hot-dog ; un café glacé ; une canette ouverte ; des macarons ; une gaufre à la chantilly ; un bol de céréales ; un cookie croqué
+- style et loisirs : des lunettes de soleil roses ; un sac banane violet ; un sweat à capuche jaune ; un vernis à ongles ouvert ; un sèche-cheveux ; une machine à tatouer ; un tapis de yoga à moitié déroulé ; un karting ; un snowboard
+
 Cartes hésitantes : dessins retouchés directement dans les planches le 28 décembre 2026 (plus rien à redessiner). Cravate, papillon, baguette magique et poire sont revenus à l'original.
 
 Retirées du jeu (« -: » dans outils/noms.txt) : tequila, guirlande de fanions, concombre, cœur brisé, dés à cœurs, lit défait, mannequin, doigt d'honneur, cuisse de poulet, chocolat chaud, podium ; puis, d'après le tri des cartes proches : marmite, gramophone, bateau pirate, cheval blanc, raquette de tennis, patins à glace, chat noir, crabe, babyfoot, bobine de fil, chemise au baiser, cabine photo, violon, soleil.
