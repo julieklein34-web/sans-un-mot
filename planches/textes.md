@@ -23,5 +23,5 @@ Suite proposée (couleurs variées demandées à chaque objet) :
 
 21. un dragon vert ; une licorne blanche à la crinière rose ; une sirène à queue turquoise ; un fantôme ; un robot en métal bleu ; un vaisseau pirate aux voiles rouges ; un tapis volant violet ; une lampe magique dorée ; une baguette magique avec une étoile
 22. un flamant rose ; un requin gris-bleu ; une girafe ; un panda avec du bambou ; un perroquet rouge et bleu ; un kangourou ; un caméléon vert ; un dinosaure ; une coccinelle sur une feuille
-23. un ballon de football ; des gants de boxe rouges ; une raquette et une balle de tennis jaune ; un ballon de basket ; une paire de skis bleus ; une médaille d'or à ruban bleu ; une tente de plage rayée ; un hamac entre deux arbres ; des palmes et un tuba
+23. un ballon de football ; des gants de boxe rouges ; une raquette et une balle de tennis jaune ; un ballon de basket ; une paire de skis bleus ; une médaille d'or à ruban bleu ; un parasol rayé avec une serviette ; un hamac entre deux arbres ; des palmes et un tuba
 24. un croissant et une tasse ; un avocat coupé en deux ; une pastèque coupée ; un donut rose ; des œufs au plat dans une poêle ; un cocktail orange ; un pot de confiture de fraises ; une fondue au fromage ; une sucette arc-en-ciel
