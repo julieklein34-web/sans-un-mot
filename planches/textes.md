@@ -50,7 +50,7 @@ Début : « Même style exactement que l'image jointe (aquarelle et trait d'encr
 - beauté et bébé : un rouge à lèvres rouge ouvert ; une palette de maquillage colorée avec un pinceau ; une perruque rose sur son support ; un peigne et une brosse à cheveux verts ; un appareil dentaire dans sa boîte bleue ; une casquette jaune ; un biberon de lait ; une tétine bleu ciel ; un pansement avec des petits cœurs
 - travail et quotidien : une grue jaune avec une boule de démolition ; un marteau à manche rouge avec des clous ; un mètre ruban jaune déroulé ; une calculatrice ; un calendrier mural sans aucun texte avec une date entourée en rouge ; une clé USB verte ; une télécommande ; un avion en papier bleu ; une seringue avec un petit flacon
 
-Cinq planches d'objets actuels, proposées pour ChatGPT (joindre la planche 18, smartphone fissuré, à chaque fois) :
+Cinq planches d'objets actuels (planche 18, smartphone fissuré, jointe à chaque fois). Reçues : écrans et son (36), maison d'aujourd'hui (37), en ville (38), à manger (39), style et loisirs (40).
 
 - écrans et son : des écouteurs sans fil blancs dans leur boîtier ouvert ; un casque de réalité virtuelle ; une console de jeu portable rouge et bleue ; une enceinte portable orange ; un anneau lumineux sur trépied avec un téléphone ; une borne d'arcade violette ; une guitare électrique rouge ; une tablette graphique avec son stylet ; un fauteuil de bureau vert
 - maison d'aujourd'hui : une machine à café avec une tasse ; un robot pâtissier rose ; un mixeur rempli de smoothie ; une friteuse à air noire et cuivre ; une lampe à lave ; un monstera en pot jaune ; une gourde bleue ; un diffuseur de parfum qui fume ; un arbre à chat
@@ -60,4 +60,4 @@ Cinq planches d'objets actuels, proposées pour ChatGPT (joindre la planche 18, 
 
 Cartes hésitantes : dessins retouchés directement dans les planches le 28 décembre 2026 (plus rien à redessiner). Cravate, papillon, baguette magique et poire sont revenus à l'original.
 
-Retirées du jeu (« -: » dans outils/noms.txt) : tequila, guirlande de fanions, concombre, cœur brisé, dés à cœurs, lit défait, mannequin, doigt d'honneur, cuisse de poulet, chocolat chaud, podium ; puis, d'après le tri des cartes proches : marmite, gramophone, bateau pirate, cheval blanc, raquette de tennis, patins à glace, chat noir, crabe, babyfoot, bobine de fil, chemise au baiser, cabine photo, violon, soleil.
+Retirées du jeu (« -: » dans outils/noms.txt) : tequila, guirlande de fanions, concombre, cœur brisé, dés à cœurs, lit défait, mannequin, doigt d'honneur, cuisse de poulet, chocolat chaud, podium ; puis, d'après le tri des cartes proches : marmite, gramophone, bateau pirate, cheval blanc, raquette de tennis, patins à glace, chat noir, crabe, babyfoot, bobine de fil, chemise au baiser, cabine photo, violon, soleil, guitare électrique, gratte-ciel, lunettes de soleil, sac banane, sweat à capuche, machine à tatouer, tapis de yoga.

@@ -33,3 +33,8 @@ micro|platine vinyle|flûte et partition|xylophone|projecteur de film|-:guirland
 tour Eiffel|tour de Pise|statue de la Liberté|Big Ben|cabine téléphonique|montagnes russes|arc-en-ciel|tornade|-:soleil
 spaghettis|pancakes|-:cuisse de poulet|-:chocolat chaud|cupcake|grille-pain|sardines|toque de chef|sel et poivre
 échiquier|billard|-:babyfoot|bowling|badminton|golf|haltères|rollers|-:podium
+écouteurs sans fil|casque de réalité virtuelle|console portable|enceinte|anneau lumineux|borne d'arcade|-:guitare électrique|tablette graphique|chaise de bureau
+machine à café|robot pâtissier|blender|friteuse à air|lampe à lave|monstera|gourde|diffuseur de parfum|arbre à chat
+tramway|food truck|distributeur de boissons|escalator|-:gratte-ciel|distributeur de billets|vélo cargo|cône de chantier|hélicoptère
+ramen|tacos|hot-dog|café glacé|canette|macarons|gaufre|céréales|cookie
+-:lunettes de soleil|-:sac banane|-:sweat à capuche|vernis à ongles|sèche-cheveux|-:machine à tatouer|-:tapis de yoga|karting|snowboard
