@@ -5,10 +5,11 @@ os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'));sys.path
 from accorde import accorde
 PAPIER='fbf8f3' # teinte du fond, la même que --papier dans style.css
 O='images/aquarelles';A_ACCORDER={3} # planches trop lisses
-B=[l.strip() for l in open('outils/noms.txt') if l.strip()] # « +18: » en début de ligne : planche réservée aux parties +18
-L=[l.removeprefix('+18:').split('|') for l in B];adultes=[i for p,l in enumerate(B) if l.startswith('+18:') for i in range(p*9,p*9+9)];shutil.rmtree(O,ignore_errors=True)
+B=[l.strip() for l in open('outils/noms.txt') if l.strip()] # « +18:: » en début de ligne : toute la planche est réservée aux parties +18 ; « +18: » devant un nom : cette carte seulement
+T=[('+18:' if l.startswith('+18::') else '')+n for l in B for n in l.removeprefix('+18::').split('|')]
+L=[[n.removeprefix('+18:') for n in T[i:i+9]] for i in range(0,len(T),9)];adultes=[i for i,n in enumerate(T) if n.startswith('+18:')];shutil.rmtree(O,ignore_errors=True)
 for p,noms in enumerate(L,1):
-  assert len(noms)==9,p
+  assert len(noms)==9 and B[p-1].count('|')==8,p
   subprocess.run([sys.executable,'outils/decoupe.py',f'planches/{p:02d}.png',O,str((p-1)*9)],check=True)
   if p in A_ACCORDER:
     for i in range((p-1)*9,p*9):cv2.imwrite(f'{O}/{i}.webp',accorde(cv2.imread(f'{O}/{i}.webp'),i),[cv2.IMWRITE_WEBP_QUALITY,101])
