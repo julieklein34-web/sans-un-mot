@@ -19,4 +19,4 @@ for k in range(9):
   y,x=np.where(m&(M>0));y0,y1,x0,x1=y.min(),y.max()+1,x.min(),x.max()+1
   a=cv2.GaussianBlur(cv2.dilate(m.astype(np.uint8),np.ones((5,5))).astype(np.float32),(0,0),1.5)[...,None]
   z=(im*a+255*(1-a))[y0:y1,x0:x1];h,w=z.shape[:2];t=int(max(h,w)*1.10);q=np.full((t,t,3),255,np.float32);q[(t-h)//2:(t-h)//2+h,(t-w)//2:(t-w)//2+w]=z
-  q=cv2.resize(q,(400,400),interpolation=cv2.INTER_AREA if t>400 else cv2.INTER_CUBIC);cv2.imwrite(f'{out}/{n0+k}.webp',np.clip(q,0,255).astype(np.uint8),[cv2.IMWRITE_WEBP_QUALITY,86])
+  q=cv2.resize(q,(400,400),interpolation=cv2.INTER_AREA if t>400 else cv2.INTER_CUBIC);cv2.imwrite(f'{out}/{n0+k}.webp',np.clip(q,0,255).astype(np.uint8),[cv2.IMWRITE_WEBP_QUALITY,101])
