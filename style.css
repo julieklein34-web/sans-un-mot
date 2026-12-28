@@ -1,6 +1,6 @@
 @font-face{font-family:Rammetto;src:url(fonts/rammetto.woff2);font-display:swap}
 @font-face{font-family:Gabarito;src:url(fonts/gabarito.woff2);font-weight:400 900;font-display:swap}
-:root{color-scheme:light;--fond:#23212e;--creux:#322f40;--carte:#fff;--papier:#f4ead8;--encre:#23212e;--lilas:#c4b0ff;--peche:#ffd9bd;--champ:#f1eff8}
+:root{color-scheme:light;--fond:#23212e;--creux:#322f40;--carte:#fff;--papier:#fbf8f3;--encre:#23212e;--lilas:#c4b0ff;--peche:#ffd9bd;--champ:#f1eff8}
 html{background:var(--fond)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;color:var(--encre);font:500 17px/1.35 Gabarito,Avenir,sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:clip}
@@ -58,4 +58,4 @@ form{display:grid;gap:12px}fieldset{border:0;padding:0;margin:0}legend{font-weig
 #series{display:grid;grid-template-columns:1fr 1fr;gap:8px}#series label{margin:0;position:relative;display:grid;gap:6px;padding:8px;border-radius:10px;background:var(--champ);cursor:pointer;text-align:center;font-size:15px}#series label:has(:checked){background:var(--peche);box-shadow:inset 0 0 0 2px var(--encre)}#series label:has(:focus-visible){outline:3px solid var(--encre);outline-offset:2px}
 #series input{position:absolute;opacity:0;inset:0;min-height:0;height:100%}#series span{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}#series img{aspect-ratio:1;border-radius:5px;background:var(--papier)}#series [data-s=aquarelles] img{padding:0}#series [data-s=croquis] img{padding:3px;filter:saturate(1.7) contrast(1.05)}
 /* le filtre des croquis renforce aussi leur fond : teinte de départ plus neutre */
-[data-serie=croquis] :is(.eventail img,img.grande),#series [data-s=croquis] img{background-color:#f0ebe1}.indices span img{border-radius:8px}
+[data-serie=croquis] :is(.eventail img,img.grande),#series [data-s=croquis] img{background-color:#f9f7f4}.indices span img{border-radius:8px}

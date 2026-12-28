@@ -3,7 +3,7 @@ python3 outils/serie.py"""
 import json,re,os,shutil,subprocess,sys,cv2,numpy as np
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'));sys.path.insert(0,'outils');sys.dont_write_bytecode=True
 from accorde import accorde
-PAPIER='f4ead8' # teinte du fond, la même que --papier dans style.css
+PAPIER='fbf8f3' # teinte du fond, la même que --papier dans style.css
 O='images/aquarelles';A_ACCORDER={3} # planches trop lisses
 L=[l.strip().split('|') for l in open('outils/noms.txt') if l.strip()];shutil.rmtree(O,ignore_errors=True)
 for p,noms in enumerate(L,1):
