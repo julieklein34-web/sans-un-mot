@@ -23,13 +23,13 @@ flamant rose|requin|girafe|panda|perroquet|kangourou|caméléon|dinosaure|coccin
 ballon de foot|gants de boxe|raquette de tennis|panier de basket|skis|médaille|parasol|hamac|masque et tuba
 croissant|avocat|pastèque|donut|œufs au plat|cocktail|pot de confiture|fondue|sucette
 bouée canard|tongs|piscine|ananas|gilet de sauvetage|corail|homard|vague|citronnade
-+18::bière|tequila|verre renversé|aspirine|menottes|éthylotest|seau et serpillère|gobelet rouge|briquet
-+18::concombre|melons|moule|baiser|test de grossesse|figue|saucisse|cœur brisé|piment
-+18::coussin péteur|ventouse|dentier|slip|poupée vaudou|guillotine|main de zombie|cercueil|poubelle
-+18::masque de nuit|chantilly|fraises au chocolat|huile de massage|cravate|pancarte de porte|dés à cœurs|champagne|chaussures en vrac
-+18:lit défait|+18:chemise au baiser|brosses à dents|plateau du matin|chaussette|lunettes et café|mot doux|taxi|mannequin
-+18::préservatif|aubergine|pêche|shots|doigt d'honneur|cendrier|cannabis|crotte|toilettes
-micro|platine vinyle|flûte et partition|xylophone|projecteur de film|guirlande de fanions|accordéon|ballons|cabine photo
+bière|-:tequila|verre renversé|aspirine|+18:menottes|éthylotest|seau et serpillère|gobelet rouge|briquet
+-:concombre|melons|moule|baiser|+18:test de grossesse|+18:figue|saucisse|-:cœur brisé|piment
+coussin péteur|ventouse|dentier|slip|poupée vaudou|+18:guillotine|main de zombie|cercueil|poubelle
+masque de nuit|chantilly|fraises au chocolat|huile de massage|+18:cravate|+18:pancarte de porte|-:dés à cœurs|champagne|chaussures en vrac
+-:lit défait|+18:chemise au baiser|brosses à dents|plateau du matin|chaussette|lunettes et café|mot doux|taxi|-:mannequin
++18:préservatif|+18:aubergine|pêche|shots|-:doigt d'honneur|+18:cendrier|cannabis|+18:crotte|toilettes
+micro|platine vinyle|flûte et partition|xylophone|projecteur de film|-:guirlande de fanions|accordéon|ballons|cabine photo
 tour Eiffel|tour de Pise|statue de la Liberté|Big Ben|cabine téléphonique|montagnes russes|arc-en-ciel|tornade|soleil
-spaghettis|pancakes|cuisse de poulet|chocolat chaud|cupcake|grille-pain|sardines|toque de chef|sel et poivre
-échiquier|billard|babyfoot|bowling|badminton|golf|haltères|rollers|podium
+spaghettis|pancakes|-:cuisse de poulet|-:chocolat chaud|cupcake|grille-pain|sardines|toque de chef|sel et poivre
+échiquier|billard|babyfoot|bowling|badminton|golf|haltères|rollers|-:podium

@@ -9,8 +9,8 @@ const Moteur = (() => {
   const alea = n => { const m = 2 ** 32 - 2 ** 32 % n, a = new Uint32Array(1); do crypto.getRandomValues(a); while (a[0] >= m); return a[0] % n; };
   function melange(l) { l = l.slice(); for (let i = l.length - 1; i > 0; i--) { const j = alea(i + 1); [l[i], l[j]] = [l[j], l[i]]; } return l; }
 
-  function nouvelle({ n, mode, total, manche = 1, points = 0, vues = [], adultes = [], osee = false }) {
-    const cote = n === 3 ? 5 : 4, besoin = 16 + cote, toutes = Array.from({ length: total }, (_, i) => i), q = osee ? Math.min(OSEES, adultes.length) : 0;
+  function nouvelle({ n, mode, total, manche = 1, points = 0, vues = [], adultes = [], retirees = [], osee = false }) {
+    const cote = n === 3 ? 5 : 4, besoin = 16 + cote, toutes = Array.from({ length: total }, (_, i) => i).filter(i => !retirees.includes(i)), q = osee ? Math.min(OSEES, adultes.length) : 0;
     const tirer = (l, nb) => { const m = l.length - nb, d = m > 0 ? vues.filter(i => l.includes(i)).slice(-m) : []; return melange(l.filter(i => !d.includes(i))).slice(0, nb); }; // les images déjà vues ne reviennent qu'en dernier
     const l = melange([...tirer(toutes.filter(i => !adultes.includes(i)), besoin - q), ...tirer(adultes, q)]), k = combien(mode), places = melange(Array.from({ length: 16 }, (_, i) => i));
     return { n, mode, manche, points, vues: vues.filter(i => !l.includes(i)).concat(l), grille: l.slice(0, 16), cote: l.slice(16), pris: [], ordre: [], secrets: Array.from({ length: n }, (_, j) => places.slice(j * k, j * k + k).map(p => l[p])), phase: 'jeu', main: null, leves: [], pointe: {}, fin: null };

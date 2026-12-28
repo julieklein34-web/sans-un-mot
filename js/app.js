@@ -25,7 +25,7 @@ let legendes = lire('legendes', false); // noms des objets sous les cartes : au 
 const titre = c => { const t = SERIES[serie].noms[c]; return t[0].toUpperCase() + t.slice(1); };
 
 /* ——— côté créateur : la partie avance ici ——— */
-const connue = s => Object.hasOwn(SERIES, s) ? s : 'aquarelles', total = () => SERIES[connue(p.serie)].noms.length, osees = () => ({ adultes: SERIES[connue(p.serie)].adultes || [], osee: !!p.osee }), dejaVues = () => lire('vues-' + connue(p.serie), []);
+const connue = s => Object.hasOwn(SERIES, s) ? s : 'aquarelles', total = () => SERIES[connue(p.serie)].noms.length, osees = () => ({ adultes: SERIES[connue(p.serie)].adultes || [], retirees: SERIES[connue(p.serie)].retirees || [], osee: !!p.osee }), dejaVues = () => lire('vues-' + connue(p.serie), []);
 function diffuser() {
   if (!hote()) return; sauver(); const ns = p.sieges.map(s => s.nom), li = p.sieges.map((s, i) => !i || p.ia || Liaison.relie(s.jeton));
   const paquet = i => ({ m: 'vue', n: p.n, mode: p.mode, serie: connue(p.serie), osee: !!p.osee, noms: ns, lies: li, v: p.jeu && Moteur.vue(p.jeu, i) });
@@ -188,7 +188,7 @@ function nommer(o) { legendes = o; garder('legendes', o); document.body.classLis
 $('#avec-noms').addEventListener('change', e => nommer(e.target.checked)); nommer(legendes);
 addEventListener('hashchange', invitation); ecran('accueil'); invitation();
 // Les images d'une série sont chargées dès l'accueil et gardées en mémoire : aucune carte ne s'affiche vide.
-const reserve = {}, charger = s => reserve[s] ??= SERIES[s].noms.map((_, i) => { const e = new Image(); e.src = `${SERIES[s].dossier}${i}.webp`; return e; });
+const reserve = {}, charger = s => reserve[s] ??= SERIES[s].noms.map((_, i) => { if (SERIES[s].retirees?.includes(i)) return null; const e = new Image(); e.src = `${SERIES[s].dossier}${i}.webp`; return e; });
 const pretes = l => { const r = charger(serie); return Promise.all(l.map(c => r[c]?.decode().catch(() => {}))); };
 $('#series').innerHTML = Object.entries(SERIES).map(([k, s]) => `<label data-s="${k}"><input type="radio" name="serie" value="${k}"${k === maSerie() ? ' checked' : ''}><span>${(k === 'aquarelles' ? [2, 3, 10] : [168, 0, 50]).map(c => `<img src="${s.dossier}${c}.webp" alt="">`).join('')}</span><b>${s.nom}</b></label>`).join('');
 $('#series').addEventListener('change', e => { garder('serie', e.target.value); charger(maSerie()); eventail(); });
