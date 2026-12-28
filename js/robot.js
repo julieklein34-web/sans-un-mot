@@ -2,7 +2,7 @@
    il ne connaît donc jamais l'image secrète des autres. Il estime ce que chaque indice laisse penser, puis choisit. */
 const Robot = (() => {
   const { IDEES: T, MEMES: M } = typeof module !== 'undefined' ? require('./idees.js') : { IDEES, MEMES };
-  const FORCE = 6, FANTAISIE = .3, PRUDENCE = 20, COULEUR = /^(le|l')\s?(rouge|bleu|vert|jaune|rose et|orange|noir|blanc)/;
+  const FORCE = 6, FANTAISIE = .3, PRUDENCE = 20, SEUIL = .22, COULEUR = /^(le|l')\s?(rouge|bleu|vert|jaune|rose et|orange|noir|blanc)/;
   const themes = {}; for (const [t, [w, l]] of Object.entries(T)) for (const x of new Set(l.split('|'))) (themes[x] ??= {})[t] = w;
   const de = {}, sac = n => de[n] ??= (() => { const s = { ...themes[n] }; for (const [t, w] of Object.entries(themes[M[n]] || {})) if (!COULEUR.test(t)) s[t] ??= w; return s; })();
   const norme = s => Math.sqrt(Object.values(s).reduce((a, w) => a + w * w, 0)) || 1;
@@ -32,9 +32,12 @@ const Robot = (() => {
   function indice(v, noms) {
     const autres = Array.from({ length: v.n }, (_, i) => i).filter(i => i !== v.moi).map(j => croire(v, noms, j, v.miens));
     const choix = Moteur.reste(v, Moteur.debut(v) ? v.cote : [...v.cote, ...v.grille]).filter(c => !v.miens.includes(c));
+    // Un vrai partenaire parle d'abord de son image : pour ses premiers indices, le lien compte plus que la prudence.
+    const donnes = v.pris.filter(p => p.j === v.moi).length, prudence = [4, 6, 8, 10][donnes] ?? PRUDENCE, envie = [6, 6, 5, 4][donnes] ?? 2;
     let mieux = null; for (const c of choix) {
       const risque = v.grille.includes(c) ? autres.reduce((a, h) => a + chance(h, c), 0) : 0, h = croire(v, noms, v.moi, [], c).find(x => x.l.every(y => v.miens.includes(y)));
-      const note = Math.log(h.p) - PRUDENCE * risque; if (!mieux || note > mieux.note) mieux = { c, note };
+      const force = Math.max(...v.miens.map(m => lien(noms[c], noms[m]))), trop = donnes < 4 && risque > SEUIL ? 30 : 0; // jamais une image que l'autre a sans doute
+      const note = Math.log(h.p) - prudence * risque - trop + envie * force - (force ? 0 : envie / 2); if (!mieux || note > mieux.note) mieux = { c, note };
     }
     return mieux.c;
   }

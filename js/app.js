@@ -25,10 +25,10 @@ let legendes = lire('legendes', false); // noms des objets sous les cartes : au 
 const titre = c => { const t = SERIES[serie].noms[c]; return t[0].toUpperCase() + t.slice(1); };
 
 /* ——— côté créateur : la partie avance ici ——— */
-const connue = s => Object.hasOwn(SERIES, s) ? s : 'aquarelles', total = () => SERIES[connue(p.serie)].noms.length, dejaVues = () => lire('vues-' + connue(p.serie), []);
+const connue = s => Object.hasOwn(SERIES, s) ? s : 'aquarelles', total = () => SERIES[connue(p.serie)].noms.length, osees = () => ({ adultes: SERIES[connue(p.serie)].adultes || [], osee: !!p.osee }), dejaVues = () => lire('vues-' + connue(p.serie), []);
 function diffuser() {
   if (!hote()) return; sauver(); const ns = p.sieges.map(s => s.nom), li = p.sieges.map((s, i) => !i || p.ia || Liaison.relie(s.jeton));
-  const paquet = i => ({ m: 'vue', n: p.n, mode: p.mode, serie: connue(p.serie), noms: ns, lies: li, v: p.jeu && Moteur.vue(p.jeu, i) });
+  const paquet = i => ({ m: 'vue', n: p.n, mode: p.mode, serie: connue(p.serie), osee: !!p.osee, noms: ns, lies: li, v: p.jeu && Moteur.vue(p.jeu, i) });
   p.sieges.forEach((s, i) => { if (i) Liaison.envoyer(s.jeton, paquet(i)); }); recevoir(paquet(0)); if (p.ia) penser();
 }
 let pensee = 0;
@@ -44,12 +44,12 @@ function penser() { // le robot ne reçoit que ce que verrait un joueur à sa pl
 function agir(j, m) {
   const s = p.jeu; if (!s) return; let t = null;
   if (m.a === 'prend') t = m.t === s.pris.length && Moteur.prendre(s, j, m.c); else if (m.a === 'leve') t = Moteur.lever(s, j); else if (m.a === 'repond') t = Moteur.repondre(s, j, m.oui === true);
-  else if (m.a === 'pointe') t = Moteur.pointer(s, j, m.l); else if (m.a === 'encore' && s.phase === 'fin') t = Moteur.suite(s, total());
+  else if (m.a === 'pointe') t = Moteur.pointer(s, j, m.l); else if (m.a === 'encore' && s.phase === 'fin') t = Moteur.suite(s, total(), osees());
   if (t) p.jeu = t; diffuser();
 }
 Liaison.accepter = t => {
   if (!hote()) return false; if (p.sieges.some(s => s.jeton === t)) return true; if (p.sieges.length >= p.n) return false;
-  p.sieges.push({ jeton: t, nom: '' }); if (p.sieges.length === p.n) p.jeu = Moteur.nouvelle({ n: p.n, mode: p.mode, total: total(), vues: dejaVues() }); return true;
+  p.sieges.push({ jeton: t, nom: '' }); if (p.sieges.length === p.n) p.jeu = Moteur.nouvelle({ ...osees(), n: p.n, mode: p.mode, total: total(), vues: dejaVues() }); return true;
 };
 const jouer = m => { if (hote()) agir(0, m); else Liaison.envoyer('hote', { m: 'action', ...m }); };
 
@@ -71,7 +71,7 @@ Liaison.surEtat = e => {
 let recu = 0;
 async function recevoir(m) {
   if (!Array.isArray(m.noms)) return; montrerSerie(connue(m.serie));
-  if (m.v && m.v.grille.join() !== v?.grille.join()) { const r = ++recu; await Promise.race([pretes([...m.v.grille, ...m.v.cote]), new Promise(f => setTimeout(f, 6000))]); if (r !== recu || !p) return; } else recu++; const avant = v; noms = m.noms.map(sain); lies = m.lies || []; p.n = m.n; p.mode = m.mode; v = m.v; if (!v) { ecran('attente'); return attente(); }
+  if (m.v && m.v.grille.join() !== v?.grille.join()) { const r = ++recu; await Promise.race([pretes([...m.v.grille, ...m.v.cote]), new Promise(f => setTimeout(f, 6000))]); if (r !== recu || !p) return; } else recu++; const avant = v; noms = m.noms.map(sain); lies = m.lies || []; p.n = m.n; p.mode = m.mode; p.osee = m.osee === true; v = m.v; if (!v) { ecran('attente'); return attente(); }
   if (hote()) garder('vues-' + serie, p.jeu.vues.slice(-total())); else sauver();
   const memes = avant && avant.grille.join() === v.grille.join(); if (!memes) { choisis = []; ouverte = null; for (const d of document.querySelectorAll('dialog[open]')) d.close(); }
   if (document.body.dataset.ecran !== 'table') ecran('table');
@@ -92,7 +92,7 @@ function dessiner() {
   $('#cote').classList.toggle('appel', Moteur.auTour(v, v.moi) && Moteur.debut(v)); $('#table').classList.toggle('actif', Moteur.auTour(v, v.moi));
   const ordre = [v.moi, ...Array.from({ length: v.n }, (_, i) => i).filter(i => i !== v.moi)];
   $('#dossiers').innerHTML = ordre.map(j => `<div class="dossier${Moteur.auTour(v, j) && v.ordre.length === v.n ? ' actif' : ''}"><b>${nom(j)}</b><div>${v.pris.filter(x => x.j === j).map(x => `<button data-c="${x.c}">${img(x.c)}</button>`).join('') || '<i>Aucun indice</i>'}</div></div>`).join('');
-  $('#manche').textContent = Moteur.rapide(v.mode) ? `Manche ${v.manche} sur ${Moteur.MANCHES}, ${pl(v.points, 'point')}` : MODES[v.mode][0];
+  $('#manche').textContent = Moteur.rapide(v.mode) ? `Manche ${v.manche} sur ${Moteur.MANCHES}, ${pl(v.points, 'point')}` : MODES[v.mode][0]; if (p.osee) $('#manche').textContent += ', cartes +18';
   $('#lever').hidden = !Moteur.peutLever(v, v.moi) || Moteur.debut(v) && !v.pris.length; $('#designer').hidden = v.phase !== 'pointe' || !v.attendus.includes(v.moi); $('#designer').disabled = choisis.length !== Moteur.aPointer(v); $('#bilan').hidden = v.phase !== 'fin';
   message(); lien();
 }
@@ -142,23 +142,23 @@ function attente() {
     : h ? (la.length ? liste(la) + (la.length > 1 ? ' sont là. ' : ' est là. Encore un joueur ! ') : '') + 'Envoie le lien ou dicte ce code, puis reviens ici : la partie démarre dès que tout le monde est là.'
     : etat === 'relie' ? 'C’est bon, tu es dans la partie. On attend le dernier joueur…' : etat === 'absent' ? 'Personne pour l’instant. Vérifie le code, et demande à ton ami de garder le jeu ouvert à l’écran.' : 'Liaison avec ton ami…';
 }
-function creer(n, mode) { p = { role: 'hote', n, mode, serie: maSerie(), sieges: [{ jeton, nom: sain(lire('nom', '')) }], jeu: null }; v = null; noms = []; etat = 'attente'; p.code = Liaison.creer(jeton); sauver(); ecran('attente'); attente(); }
+function creer(n, mode, osee) { p = { role: 'hote', n, mode, osee, serie: maSerie(), sieges: [{ jeton, nom: sain(lire('nom', '')) }], jeu: null }; v = null; noms = []; etat = 'attente'; p.code = Liaison.creer(jeton); sauver(); ecran('attente'); attente(); }
 function rejoindre(c) { const r = lire('partie'); if (r?.code === c) return reprendre(); p = { role: 'invite', code: c }; v = null; noms = []; etat = 'liaison'; ecran('attente'); attente(); Liaison.reprendre({ role: 'invite', code: c, jeton }); }
 const maSerie = () => connue(lire('serie', 'aquarelles'));
 function montrerSerie(s) { serie = s; document.body.dataset.serie = s; }
 function reprendre() { p = lire('partie'); if (!p) return; v = null; noms = []; finVue = ''; etat = 'liaison'; if (hote()) p.sieges[0].nom = sain(lire('nom', '')); if (p.ia) return diffuser(); ecran('attente'); attente(); Liaison.reprendre({ role: p.role, code: p.code, jeton }); }
-function creerRobot(mode) { p = { role: 'hote', ia: true, n: 2, mode, serie: maSerie(), sieges: [{ jeton, nom: sain(lire('nom', '')) }, { jeton: 'robot', nom: 'Robot' }] }; v = null; noms = []; finVue = ''; p.jeu = Moteur.nouvelle({ n: 2, mode, total: total(), vues: dejaVues() }); diffuser(); }
+function creerRobot(mode, osee) { p = { role: 'hote', ia: true, n: 2, mode, osee, serie: maSerie(), sieges: [{ jeton, nom: sain(lire('nom', '')) }, { jeton: 'robot', nom: 'Robot' }] }; v = null; noms = []; finVue = ''; p.jeu = Moteur.nouvelle({ ...osees(), n: 2, mode, total: total(), vues: dejaVues() }); diffuser(); }
 function quitter() { clearTimeout(pensee); Liaison.arreter(); p = v = null; annonce++; $('#annonce').hidden = true; for (const d of document.querySelectorAll('dialog[open]')) d.close(); note(''); ecran('accueil'); }
 
 let nouveauMode = false, seul = false; // le même écran sert à créer une partie, à jouer avec le robot et à changer de mode
-function reglages(change, robot = false) { nouveauMode = change; seul = robot; $('#nb').hidden = change || seul; $('#valider').textContent = change || seul ? 'Commencer' : 'Obtenir le code'; $('#reglages h2').textContent = change ? 'Changer de mode' : seul ? 'Jouer avec un robot' : 'Nouvelle partie'; filtrer(); $('#reglages').showModal(); }
+function reglages(change, robot = false) { nouveauMode = change; seul = robot; $('#nb').hidden = change || seul; $('#valider').textContent = change || seul ? 'Commencer' : 'Obtenir le code'; $('#reglages h2').textContent = change ? 'Changer de mode' : seul ? 'Jouer avec un robot' : 'Nouvelle partie'; $('#osees').hidden = !SERIES[change ? connue(p.serie) : maSerie()].adultes?.length; $('#osee').checked = change && !!p.osee; filtrer(); $('#reglages').showModal(); }
 const nbJoueurs = () => nouveauMode ? p.n : seul ? 2 : +$('#reglages [name=n]:checked').value;
 function filtrer() { const trois = nbJoueurs() === 3; for (const i of document.querySelectorAll('[name=mode]')) { i.disabled = trois && i.value.startsWith('mycroft'); if (i.disabled && i.checked) $('[name=mode][value=watson]').checked = true; } }
 $('#modes').innerHTML = Object.entries(MODES).map(([k, [t, d]], i) => `<label class="option"><input type="radio" name="mode" value="${k}"${i ? '' : ' checked'}><span><b>${t}</b>${d}</span></label>`).join('');
 $('#reglages').addEventListener('change', filtrer);
 $('#reglages form').addEventListener('submit', e => {
-  e.preventDefault(); const mode = $('[name=mode]:checked').value; $('#reglages').close();
-  if (nouveauMode) { p.mode = mode; p.jeu = Moteur.nouvelle({ n: p.n, mode, total: total(), vues: p.jeu.vues }); diffuser(); } else if (seul) creerRobot(mode); else creer(nbJoueurs(), mode);
+  e.preventDefault(); const mode = $('[name=mode]:checked').value, osee = !$('#osees').hidden && $('#osee').checked; $('#reglages').close();
+  if (nouveauMode) { p.mode = mode; p.osee = osee; p.jeu = Moteur.nouvelle({ ...osees(), n: p.n, mode, total: total(), vues: p.jeu.vues }); diffuser(); } else if (seul) creerRobot(mode, osee); else creer(nbJoueurs(), mode, osee);
 });
 
 const FAIRE = {

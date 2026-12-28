@@ -3,16 +3,17 @@
    Modes : watson (tout retirer), sherlock (désigner au plus vite, 3 manches),
    mycroft (deux images chacun), mycroft-sherlock (les deux à la fois). */
 const Moteur = (() => {
+  const OSEES = 5; // cartes +18 par manche, quand on les a demandées
   const MODES = ['watson', 'sherlock', 'mycroft', 'mycroft-sherlock'], MANCHES = 3;
   const rapide = m => m.endsWith('sherlock'), combien = m => m.startsWith('mycroft') ? 2 : 1;
   const alea = n => { const m = 2 ** 32 - 2 ** 32 % n, a = new Uint32Array(1); do crypto.getRandomValues(a); while (a[0] >= m); return a[0] % n; };
   function melange(l) { l = l.slice(); for (let i = l.length - 1; i > 0; i--) { const j = alea(i + 1); [l[i], l[j]] = [l[j], l[i]]; } return l; }
 
-  function nouvelle({ n, mode, total, manche = 1, points = 0, vues = [] }) {
-    const cote = n === 3 ? 5 : 4, besoin = 16 + cote, toutes = Array.from({ length: total }, (_, i) => i);
-    vues = vues.slice(-Math.max(0, total - besoin)); // les images déjà vues ne reviennent qu'en dernier
-    const l = melange(toutes.filter(i => !vues.includes(i))).slice(0, besoin), k = combien(mode), places = melange(Array.from({ length: 16 }, (_, i) => i));
-    return { n, mode, manche, points, vues: vues.concat(l), grille: l.slice(0, 16), cote: l.slice(16), pris: [], ordre: [], secrets: Array.from({ length: n }, (_, j) => places.slice(j * k, j * k + k).map(p => l[p])), phase: 'jeu', main: null, leves: [], pointe: {}, fin: null };
+  function nouvelle({ n, mode, total, manche = 1, points = 0, vues = [], adultes = [], osee = false }) {
+    const cote = n === 3 ? 5 : 4, besoin = 16 + cote, toutes = Array.from({ length: total }, (_, i) => i), q = osee ? Math.min(OSEES, adultes.length) : 0;
+    const tirer = (l, nb) => { const m = l.length - nb, d = m > 0 ? vues.filter(i => l.includes(i)).slice(-m) : []; return melange(l.filter(i => !d.includes(i))).slice(0, nb); }; // les images déjà vues ne reviennent qu'en dernier
+    const l = melange([...tirer(toutes.filter(i => !adultes.includes(i)), besoin - q), ...tirer(adultes, q)]), k = combien(mode), places = melange(Array.from({ length: 16 }, (_, i) => i));
+    return { n, mode, manche, points, vues: vues.filter(i => !l.includes(i)).concat(l), grille: l.slice(0, 16), cote: l.slice(16), pris: [], ordre: [], secrets: Array.from({ length: n }, (_, j) => places.slice(j * k, j * k + k).map(p => l[p])), phase: 'jeu', main: null, leves: [], pointe: {}, fin: null };
   }
   const prises = s => new Set(s.pris.map(p => p.c)), reste = (s, l) => { const p = prises(s); return l.filter(c => !p.has(c)); };
   const debut = s => s.pris.length < s.n - 1; // premier tour (les deux premiers à trois) : images du côté seulement
@@ -46,7 +47,7 @@ const Moteur = (() => {
     const juste = t.secrets.map((_, i) => t.pointe[i].every(c => t.secrets.some((x, a) => a !== i && x.includes(c)))), nb = juste.filter(Boolean).length, r = g.length + reste(t, t.cote).length;
     return terminer(t, { gagne: nb === t.n, juste, gain: nb === t.n ? r : nb === t.n - 1 && nb > 0 ? r >> 1 : 0 });
   }
-  function suite(s, total) { const continuer = rapide(s.mode) && s.manche < MANCHES; return nouvelle({ n: s.n, mode: s.mode, total, vues: s.vues, manche: continuer ? s.manche + 1 : 1, points: continuer ? s.points : 0 }); }
+  function suite(s, total, cartes = {}) { const continuer = rapide(s.mode) && s.manche < MANCHES; return nouvelle({ ...cartes, n: s.n, mode: s.mode, total, vues: s.vues, manche: continuer ? s.manche + 1 : 1, points: continuer ? s.points : 0 }); }
   function vue(s, j) {
     const { secrets, vues, pointe, ...v } = s, fini = s.phase === 'fin';
     return { ...v, moi: j, miens: secrets[j], secrets: fini ? secrets : null, pointe: fini ? pointe : null, attendus: s.phase === 'pointe' ? secrets.map((_, i) => i).filter(i => !pointe[i]) : [] };
