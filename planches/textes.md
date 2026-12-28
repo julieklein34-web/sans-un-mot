@@ -29,7 +29,7 @@ Suite proposée (couleurs variées demandées à chaque objet) :
 Suite, d'après une liste d'idées personnelles (sans marques ni personnes réelles ; « +18 » = réservée aux parties +18) :
 
 - plage : une bouée canard jaune ; une paire de tongs ; une piscine avec une échelle ; un ananas avec des lunettes de soleil ; un gilet de sauvetage orange ; un corail rose avec des poissons ; un homard rouge ; une grande vague ; un pichet de citronnade avec des citrons
-- fête et musique : un micro ; une platine vinyle avec son disque ; une flûte traversière sur une partition ; un xylophone arc-en-ciel ; un projecteur de cinéma ; une guirlande de fanions ; une bouteille de champagne qui saute ; un bouquet de ballons gonflables ; une cabine photo
+- fête et musique : un micro ; une platine vinyle avec son disque ; une flûte traversière sur une partition ; un xylophone arc-en-ciel ; un projecteur de cinéma ; une guirlande de fanions ; un accordéon ; un bouquet de ballons gonflables ; une cabine photo
 - jeux : un échiquier ; une table de billard ; un babyfoot ; une boule de bowling et des quilles ; une raquette et un volant de badminton ; une balle de golf près du drapeau ; un haltère ; une paire de rollers ; un podium
 - cuisine : une assiette de spaghettis ; des pancakes au sirop ; une cuisse de poulet ; un chocolat chaud aux chamallows ; un cupcake ; un grille-pain ; une boîte de sardines ouverte ; une toque de chef ; un flacon de ketchup
 - maison : un canapé ; un lit ; une machine à coudre ; un fer à repasser ; un ventilateur ; une boîte aux lettres ; des chaussettes trouées ; une brosse à dents et du dentifrice ; une poubelle

@@ -22,3 +22,8 @@ dragon|licorne|sirène|fantôme|robot|bateau pirate|tapis volant|lampe magique|b
 flamant rose|requin|girafe|panda|perroquet|kangourou|caméléon|dinosaure|coccinelle
 ballon de foot|gants de boxe|raquette de tennis|panier de basket|skis|médaille|parasol|hamac|masque et tuba
 croissant|avocat|pastèque|donut|œufs au plat|cocktail|pot de confiture|fondue|sucette
+bouée canard|tongs|piscine|ananas|gilet de sauvetage|corail|homard|vague|citronnade
++18:bière|tequila|verre renversé|aspirine|menottes|éthylotest|seau et serpillère|gobelet rouge|briquet
++18:concombre|melons|moule|baiser|test de grossesse|figue|saucisse|cœur brisé|piment
++18:coussin péteur|ventouse|dentier|slip|poupée vaudou|guillotine|main de zombie|cercueil|poubelle
++18:masque de nuit|chantilly|fraises au chocolat|huile de massage|cravate|pancarte de porte|dés à cœurs|champagne|chaussures en vrac
