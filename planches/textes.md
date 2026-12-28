@@ -18,3 +18,10 @@ Début commun : « Même style exactement que la première planche (aquarelle et
 15. un chapiteau de cirque ; un paon ; une baignoire ancienne ; un parchemin déroulé ; un tournesol ; un microscope ; un cygne ; un canon ; une glace en cornet
 16. une montagne enneigée ; un chien assis avec un os ; un miroir ornementé ; une plume d'oiseau ; un fer à cheval ; une fiole de laboratoire ; une grenouille sur un nénuphar ; un landau ancien ; un verre de vin avec une bouteille
 17. un croissant de lune dans les nuages ; un loup ; une robe de bal ; un escarpin ; une cage à oiseaux ouverte ; une roue dentée ; une pieuvre ; une cloche ; un lampadaire ancien
+
+Suite proposée (couleurs variées demandées à chaque objet) :
+
+21. un dragon vert ; une licorne blanche à la crinière rose ; une sirène à queue turquoise ; un fantôme ; un robot en métal bleu ; un vaisseau pirate aux voiles rouges ; un tapis volant violet ; une lampe magique dorée ; une baguette magique avec une étoile
+22. un flamant rose ; un requin gris-bleu ; une girafe ; un panda avec du bambou ; un perroquet rouge et bleu ; un kangourou ; un caméléon vert ; un dinosaure ; une coccinelle sur une feuille
+23. un ballon de football ; des gants de boxe rouges ; une raquette et une balle de tennis jaune ; un ballon de basket ; une paire de skis bleus ; une médaille d'or à ruban bleu ; une tente de plage rayée ; un hamac entre deux arbres ; des palmes et un tuba
+24. un croissant et une tasse ; un avocat coupé en deux ; une pastèque coupée ; un donut rose ; des œufs au plat dans une poêle ; un cocktail orange ; un pot de confiture de fraises ; une fondue au fromage ; une sucette arc-en-ciel

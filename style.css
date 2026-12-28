@@ -59,3 +59,7 @@ form{display:grid;gap:12px}fieldset{border:0;padding:0;margin:0}legend{font-weig
 #series input{position:absolute;opacity:0;inset:0;min-height:0;height:100%}#series span{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}#series img{aspect-ratio:1;border-radius:5px;background:var(--papier)}#series [data-s=aquarelles] img{padding:0}#series [data-s=croquis] img{padding:3px;filter:saturate(1.7) contrast(1.05)}
 /* le filtre des croquis renforce aussi leur fond : teinte de départ plus neutre */
 [data-serie=croquis] :is(.eventail img,img.grande),#series [data-s=croquis] img{background-color:#f9f7f4}.indices span img{border-radius:8px}
+.carte small{position:absolute;inset:auto 0 0;height:25px;display:grid;place-items:center;padding:0 2px;font:600 10.5px/11.5px Gabarito,sans-serif;text-align:center;background:var(--papier);border-radius:0 0 8px 8px}.carte small span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.legendes[data-serie] .carte{padding-bottom:25px}#cote .carte small{font-size:9.5px;line-height:10.5px;height:22px}.legendes[data-serie] #cote .carte{padding-bottom:22px}.mienne small{background:var(--lilas)}.autre small,.choisie small{background:var(--peche)}
+#image h2{margin:0 0 10px}#annonce .grande+b{display:block;margin-top:8px}#debrief ul{list-style:none;margin:8px 0 0;padding:0}
+#debrief ul{flex:1 0 100%;grid-column:1/-1}
