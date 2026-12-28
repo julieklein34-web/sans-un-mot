@@ -190,9 +190,9 @@ addEventListener('hashchange', invitation); ecran('accueil'); invitation();
 // Les images d'une série sont chargées dès l'accueil et gardées en mémoire : aucune carte ne s'affiche vide.
 const reserve = {}, charger = s => reserve[s] ??= SERIES[s].noms.map((_, i) => { if (SERIES[s].retirees?.includes(i)) return null; const e = new Image(); e.src = `${SERIES[s].dossier}${i}.webp`; return e; });
 const pretes = l => { const r = charger(serie); return Promise.all(l.map(c => r[c]?.decode().catch(() => {}))); };
-$('#series').innerHTML = Object.entries(SERIES).map(([k, s]) => `<label data-s="${k}"><input type="radio" name="serie" value="${k}"${k === maSerie() ? ' checked' : ''}><span>${(k === 'aquarelles' ? [2, 3, 10] : [168, 0, 50]).map(c => `<img src="${s.dossier}${c}.webp" alt="">`).join('')}</span><b>${s.nom}</b></label>`).join('');
+$('#series').innerHTML = Object.entries(SERIES).map(([k, s]) => `<label data-s="${k}"><input type="radio" name="serie" value="${k}"${k === maSerie() ? ' checked' : ''}><span>${(k === 'aquarelles' ? [2, 3, 8] : [168, 0, 50]).map(c => `<img src="${s.dossier}${c}.webp" alt="">`).join('')}</span><b>${s.nom}</b></label>`).join('');
 $('#series').addEventListener('change', e => { garder('serie', e.target.value); charger(maSerie()); eventail(); });
-function eventail() { const s = maSerie(); montrerSerie(s); document.querySelectorAll('.eventail img').forEach((e, i) => { e.src = SERIES[s].dossier + (s === 'aquarelles' ? [2, 3, 10] : [108, 0, 50])[i] + '.webp'; }); }
+function eventail() { const s = maSerie(); montrerSerie(s); document.querySelectorAll('.eventail img').forEach((e, i) => { e.src = SERIES[s].dossier + (s === 'aquarelles' ? [2, 3, 8] : [108, 0, 50])[i] + '.webp'; }); }
 eventail(); charger(maSerie());
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 }
