@@ -92,7 +92,7 @@ function dessiner() {
   $('#cote').classList.toggle('appel', Moteur.auTour(v, v.moi) && Moteur.debut(v)); $('#table').classList.toggle('actif', Moteur.auTour(v, v.moi));
   const ordre = [v.moi, ...Array.from({ length: v.n }, (_, i) => i).filter(i => i !== v.moi)];
   $('#dossiers').innerHTML = ordre.map(j => `<div class="dossier${Moteur.auTour(v, j) && v.ordre.length === v.n ? ' actif' : ''}"><b>${nom(j)}</b><div>${v.pris.filter(x => x.j === j).map(x => `<button data-c="${x.c}">${img(x.c)}</button>`).join('') || '<i>Aucun indice</i>'}</div></div>`).join('');
-  $('#manche').textContent = Moteur.rapide(v.mode) ? `Manche ${v.manche} sur ${Moteur.MANCHES}, ${pl(v.points, 'point')}` : MODES[v.mode][0]; if (p.osee) $('#manche').textContent += ', cartes +18';
+  $('#manche').textContent = Moteur.rapide(v.mode) ? `Manche ${v.manche} sur ${Moteur.MANCHES}, ${pl(v.points, 'point')}` : '';
   $('#lever').hidden = !Moteur.peutLever(v, v.moi) || Moteur.debut(v) && !v.pris.length; $('#designer').hidden = v.phase !== 'pointe' || !v.attendus.includes(v.moi); $('#designer').disabled = choisis.length !== Moteur.aPointer(v); $('#bilan').hidden = v.phase !== 'fin';
   message(); lien();
 }
