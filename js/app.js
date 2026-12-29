@@ -194,5 +194,8 @@ $('#series').innerHTML = Object.entries(SERIES).map(([k, s]) => `<label data-s="
 $('#series').addEventListener('change', e => { garder('serie', e.target.value); charger(maSerie()); eventail(); });
 function eventail() { const s = maSerie(); montrerSerie(s); document.querySelectorAll('.eventail img').forEach((e, i) => { e.src = SERIES[s].dossier + (s === 'aquarelles' ? [2, 3, 8] : [108, 0, 50])[i] + '.webp'; }); }
 eventail(); charger(maSerie());
+/* Pas de zoom : Safari ignore le réglage de la page, on y bloque aussi le geste à deux doigts. */
+for (const g of ['gesturestart', 'gesturechange']) document.addEventListener(g, e => e.preventDefault(), { passive: false });
+document.addEventListener('touchmove', e => { if (e.touches.length > 1 && e.cancelable) e.preventDefault(); }, { passive: false });
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 }
