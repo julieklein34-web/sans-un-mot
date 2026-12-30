@@ -39,3 +39,4 @@ tramway|food truck|distributeur de boissons|escalator|+18:poignée et string|dis
 ramen|tacos|hot-dog|café glacé|canette|macarons|gaufre|céréales|cookie
 -:lunettes de soleil|-:sac banane|-:sweat à capuche|vernis à ongles|sèche-cheveux|-:machine à tatouer|-:tapis de yoga|karting|snowboard
 déambulateur|tirelire cassée|poche de sang|canard masqué|tartine|machine à laver|glace tombée|urne et cendres|banane scotchée
++18:lampe et soutien-gorge|caisse à outils|cornichon et règle|+18:noix de coco en maillot|ballon dégonflé|fusée au décollage|robinet|col au rouge à lèvres|carottes enlacées

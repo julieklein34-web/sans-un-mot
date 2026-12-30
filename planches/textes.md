@@ -63,3 +63,5 @@ Cartes hésitantes : dessins retouchés directement dans les planches le 28 déc
 Retirées du jeu (« -: » dans outils/noms.txt) : tequila, guirlande de fanions, concombre, cœur brisé, dés à cœurs, lit défait, mannequin, doigt d'honneur, cuisse de poulet, chocolat chaud, podium ; puis, d'après le tri des cartes proches : marmite, gramophone, bateau pirate, cheval blanc, raquette de tennis, patins à glace, chat noir, crabe, babyfoot, bobine de fil, chemise au baiser, cabine photo, violon, soleil, lunettes de soleil, sac banane, sweat à capuche, machine à tatouer, tapis de yoga.
 
 41 : dessins choisis dans trois planches drôles (petites catastrophes, mauvais goût, nuit agitée), plus une planche de quatre (urne, banane scotchée, fausses dents, poignée). Les deux derniers ont pris les cases de la guitare électrique (36) et du gratte-ciel (38), refusés.
+
+42 : sept dessins choisis dans « soirée strip-poker » et « double sens » (caisse à outils : rose effacée à la main). Plus le col au rouge à lèvres, de la planche « pris sur le fait ». Et les carottes enlacées, de la planche « de la ferme au potager ».
