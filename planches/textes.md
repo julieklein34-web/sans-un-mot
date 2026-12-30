@@ -65,3 +65,5 @@ Retirées du jeu (« -: » dans outils/noms.txt) : tequila, guirlande de fanions
 41 : dessins choisis dans trois planches drôles (petites catastrophes, mauvais goût, nuit agitée), plus une planche de quatre (urne, banane scotchée, fausses dents, poignée). Les deux derniers ont pris les cases de la guitare électrique (36) et du gratte-ciel (38), refusés.
 
 42 : sept dessins choisis dans « soirée strip-poker » et « double sens » (caisse à outils : rose effacée à la main). Plus le col au rouge à lèvres, de la planche « pris sur le fait ». Et les carottes enlacées, de la planche « de la ferme au potager ».
+
+Duos : enlevées fausses dents, carotte, fusée au décollage, glace en cornet, spaghettis, gaufre, diffuseur de parfum, pancarte de porte. Vélo cargo : ajout du pingouin de la planche 10 dans la caisse.

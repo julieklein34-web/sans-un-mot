@@ -9,10 +9,10 @@ cabane|éléphant|boîte à musique|citrouille|télescope|-:patins à glace|font
 igloo|-:cheval blanc|réveil|cerf-volant|-:marmite|lustre|hérisson|tambour|échelle
 puits|pingouin|bague|tente|dés et cartes|buste antique|cerises|vélo|chauve-souris
 temple grec|singe et banane|boule de cristal|arrosoir fleuri|arc et flèches|fauteuil|nid et œufs|casque|fiole de poison
-pont de pierre|baleine|horloge à coucou|ours en peluche|pelote de laine|chapeau de paille|carotte|guitare|tombe fleurie
+pont de pierre|baleine|horloge à coucou|ours en peluche|pelote de laine|chapeau de paille|-:carotte|guitare|tombe fleurie
 île au palmier|lion|porte|-:bobine de fil|arbre mort|cadeau|-:crabe|chaudron|journal
 grande roue|écureuil|vieux téléphone|sac de pièces d'or|abeille|armoire ouverte|bonhomme de neige|gants|pipe
-chapiteau|paon|baignoire|parchemin|tournesol|microscope|cygne|canon|glace en cornet
+chapiteau|paon|baignoire|parchemin|tournesol|microscope|cygne|canon|-:glace en cornet
 montagne enneigée|chien et os|palette de peintre|plume de paon|fer à cheval|fiole|grenouille|landau|bouteille de vin
 croissant de lune|loup|robe de bal|escarpin rouge|cage à oiseaux|engrenages|pieuvre|cloche|lampadaire
 smartphone fissuré|casque audio|trottinette|manette de jeu|part de pizza|baskets|drone|ordinateur portable|chat et aspirateur
@@ -26,17 +26,17 @@ bouée canard|tongs|piscine|ananas|gilet de sauvetage|corail|homard|vague|citron
 bière|-:tequila|verre renversé|aspirine|+18:menottes|éthylotest|seau et serpillère|gobelet rouge|briquet
 -:concombre|melons|moule|baiser|+18:test de grossesse|+18:figue|saucisse|-:cœur brisé|piment
 coussin péteur|ventouse|dentier|slip|poupée vaudou|+18:guillotine|main de zombie|cercueil|poubelle
-masque de nuit|chantilly|fraises au chocolat|huile de massage|+18:cravate|+18:pancarte de porte|-:dés à cœurs|champagne|chaussures en vrac
+masque de nuit|chantilly|fraises au chocolat|huile de massage|+18:cravate|-:pancarte de porte|-:dés à cœurs|champagne|chaussures en vrac
 -:lit défait|-:chemise au baiser|brosses à dents|plateau du matin|chaussette|lunettes et café|mot doux|taxi|-:mannequin
 +18:préservatif|+18:aubergine|pêche|shots|-:doigt d'honneur|+18:cendrier|cannabis|+18:crotte|toilettes
 micro|platine vinyle|flûte et partition|xylophone|projecteur de film|-:guirlande de fanions|accordéon|ballons|-:cabine photo
 tour Eiffel|tour de Pise|statue de la Liberté|Big Ben|cabine téléphonique|montagnes russes|arc-en-ciel|tornade|-:soleil
-spaghettis|pancakes|-:cuisse de poulet|-:chocolat chaud|cupcake|grille-pain|sardines|toque de chef|sel et poivre
+-:spaghettis|pancakes|-:cuisse de poulet|-:chocolat chaud|cupcake|grille-pain|sardines|toque de chef|sel et poivre
 échiquier|billard|-:babyfoot|bowling|badminton|golf|haltères|rollers|-:podium
-écouteurs sans fil|casque de réalité virtuelle|console portable|enceinte|anneau lumineux|borne d'arcade|fausses dents|tablette graphique|chaise de bureau
-machine à café|robot pâtissier|blender|friteuse à air|lampe à lave|monstera|gourde|diffuseur de parfum|arbre à chat
-tramway|food truck|distributeur de boissons|escalator|+18:poignée et string|distributeur de billets|vélo cargo|cône de chantier|hélicoptère
-ramen|tacos|hot-dog|café glacé|canette|macarons|gaufre|céréales|cookie
+écouteurs sans fil|casque de réalité virtuelle|console portable|enceinte|anneau lumineux|borne d'arcade|-:fausses dents|tablette graphique|chaise de bureau
+machine à café|robot pâtissier|blender|friteuse à air|lampe à lave|monstera|gourde|-:diffuseur de parfum|arbre à chat
+tramway|food truck|distributeur de boissons|escalator|+18:poignée et string|distributeur de billets|pingouin en vélo cargo|cône de chantier|hélicoptère
+ramen|tacos|hot-dog|café glacé|canette|macarons|-:gaufre|céréales|cookie
 -:lunettes de soleil|-:sac banane|-:sweat à capuche|vernis à ongles|sèche-cheveux|-:machine à tatouer|-:tapis de yoga|karting|snowboard
 déambulateur|tirelire cassée|poche de sang|canard masqué|tartine|machine à laver|glace tombée|urne et cendres|banane scotchée
-+18:lampe et soutien-gorge|caisse à outils|cornichon et règle|+18:noix de coco en maillot|ballon dégonflé|fusée au décollage|robinet|col au rouge à lèvres|carottes enlacées
++18:lampe et soutien-gorge|caisse à outils|cornichon et règle|+18:noix de coco en maillot|ballon dégonflé|-:fusée au décollage|robinet|col au rouge à lèvres|carottes enlacées
