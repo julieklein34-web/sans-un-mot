@@ -24,7 +24,7 @@ ballon de foot|gants de boxe|-:raquette de tennis|panier de basket|skis|médaill
 croissant|avocat|pastèque|donut|œufs au plat|cocktail|pot de confiture|fondue|sucette
 bouée canard|tongs|piscine|ananas|gilet de sauvetage|corail|homard|vague|citronnade
 bière|-:tequila|verre renversé|aspirine|+18:menottes|éthylotest|seau et serpillère|gobelet rouge|briquet
--:concombre|melons|moule|baiser|+18:test de grossesse|+18:figue|saucisse|-:cœur brisé|piment
+-:concombre|melons|moule|-:baiser|+18:test de grossesse|+18:figue|saucisse|-:cœur brisé|piment
 coussin péteur|ventouse|dentier|slip|poupée vaudou|+18:guillotine|main de zombie|cercueil|poubelle
 masque de nuit|chantilly|fraises au chocolat|huile de massage|+18:cravate|-:pancarte de porte|-:dés à cœurs|champagne|chaussures en vrac
 -:lit défait|-:chemise au baiser|brosses à dents|plateau du matin|chaussette|lunettes et café|mot doux|taxi|-:mannequin
@@ -35,7 +35,7 @@ tour Eiffel|tour de Pise|statue de la Liberté|Big Ben|cabine téléphonique|mon
 échiquier|billard|-:babyfoot|bowling|badminton|golf|haltères|rollers|-:podium
 écouteurs sans fil|casque de réalité virtuelle|console portable|enceinte|anneau lumineux|borne d'arcade|-:fausses dents|tablette graphique|chaise de bureau
 machine à café|robot pâtissier|blender|friteuse à air|lampe à lave|monstera|gourde|-:diffuseur de parfum|arbre à chat
-tramway|food truck|distributeur de boissons|escalator|+18:poignée et string|distributeur de billets|pingouin en vélo cargo|cône de chantier|hélicoptère
+tramway|food truck|distributeur de boissons|escalator|+18:poignée et string|distributeur de billets|nain en vélo cargo|cône de chantier|hélicoptère
 ramen|tacos|hot-dog|café glacé|canette|macarons|-:gaufre|céréales|cookie
 -:lunettes de soleil|-:sac banane|-:sweat à capuche|vernis à ongles|sèche-cheveux|-:machine à tatouer|-:tapis de yoga|karting|snowboard
 déambulateur|tirelire cassée|poche de sang|canard masqué|tartine|machine à laver|glace tombée|urne et cendres|banane scotchée
