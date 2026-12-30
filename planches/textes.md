@@ -67,3 +67,5 @@ Retirées du jeu (« -: » dans outils/noms.txt) : tequila, guirlande de fanions
 42 : sept dessins choisis dans « soirée strip-poker » et « double sens » (caisse à outils : rose effacée à la main). Plus le col au rouge à lèvres, de la planche « pris sur le fait ». Et les carottes enlacées, de la planche « de la ferme au potager ».
 
 Duos : enlevées fausses dents, carotte, fusée au décollage, glace en cornet, spaghettis, gaufre, diffuseur de parfum, pancarte de porte. Vélo cargo : nain de jardin (planche « la mort mais drôle », sans ses bouteilles) dans la caisse. Mouchoir au baiser enlevé : le bisou reste seulement sur la chemise.
+
+Vélo cargo enlevé. Rat en smoking et son fromage (planche « la mort mais drôle ») à la place des lunettes de soleil de la planche 40.

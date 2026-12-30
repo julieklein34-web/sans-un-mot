@@ -35,8 +35,8 @@ tour Eiffel|tour de Pise|statue de la Liberté|Big Ben|cabine téléphonique|mon
 échiquier|billard|-:babyfoot|bowling|badminton|golf|haltères|rollers|-:podium
 écouteurs sans fil|casque de réalité virtuelle|console portable|enceinte|anneau lumineux|borne d'arcade|-:fausses dents|tablette graphique|chaise de bureau
 machine à café|robot pâtissier|blender|friteuse à air|lampe à lave|monstera|gourde|-:diffuseur de parfum|arbre à chat
-tramway|food truck|distributeur de boissons|escalator|+18:poignée et string|distributeur de billets|nain en vélo cargo|cône de chantier|hélicoptère
+tramway|food truck|distributeur de boissons|escalator|+18:poignée et string|distributeur de billets|-:nain en vélo cargo|cône de chantier|hélicoptère
 ramen|tacos|hot-dog|café glacé|canette|macarons|-:gaufre|céréales|cookie
--:lunettes de soleil|-:sac banane|-:sweat à capuche|vernis à ongles|sèche-cheveux|-:machine à tatouer|-:tapis de yoga|karting|snowboard
+rat en smoking|-:sac banane|-:sweat à capuche|vernis à ongles|sèche-cheveux|-:machine à tatouer|-:tapis de yoga|karting|snowboard
 déambulateur|tirelire cassée|poche de sang|canard masqué|tartine|machine à laver|glace tombée|urne et cendres|banane scotchée
 +18:lampe et soutien-gorge|caisse à outils|cornichon et règle|+18:noix de coco en maillot|ballon dégonflé|-:fusée au décollage|robinet|col au rouge à lèvres|carottes enlacées
